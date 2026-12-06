@@ -1,0 +1,926 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-12-01",
+  "dossiers": [
+    {
+      "id": "biometric_passport",
+      "category": {
+        "ar": "الوثائق البيومترية والسفر",
+        "fr": "Documents Biométriques & Voyage",
+        "en": "Biometric Documents & Travel"
+      },
+      "title": {
+        "ar": "جواز السفر البيومتري",
+        "fr": "Passeport Biométrique",
+        "en": "Biometric Passport"
+      },
+      "summary": {
+        "ar": "ملف استخراج أو تجديد جواز السفر البيومتري الإلكتروني (28 أو 48 صفحة) لدى البلدية أو الدائرة.",
+        "fr": "Dossier de première demande ou de renouvellement du passeport biométrique électronique (28 ou 48 pages).",
+        "en": "Application or renewal dossier for the Algerian electronic biometric passport (28 or 48 pages)."
+      },
+      "required_documents": [
+        {
+          "id": "bp_form",
+          "ar": "استمارة طلب جواز السفر البيومتري مملوءة وممضاة من طرف المعني (أو الولي الشرعي للقصر)",
+          "fr": "Formulaire de demande du passeport biométrique dûment rempli et signé (par le tuteur légal pour les mineurs)",
+          "en": "Completed and signed biometric passport application form (signed by legal guardian for minors)"
+        },
+        {
+          "id": "bp_12s",
+          "ar": "شهادة الميلاد الخاصة 12خ (تُطلب فقط عند أول وثيقة بيومترية إن لم تتوفر بطاقة التعريف البيومترية)",
+          "fr": "Acte de naissance spécial 12S (uniquement pour un premier titre biométrique sans CNIBE)",
+          "en": "Special Birth Certificate 12S (only required if you do not yet hold a biometric CNIBE ID)"
+        },
+        {
+          "id": "bp_residence",
+          "ar": "بطاقة إقامة سارية المفعول يقل تاريخ إصدارها عن ستة (06) أشهر",
+          "fr": "Certificat de résidence en cours de validité datant de moins de six (06) mois",
+          "en": "Valid residence certificate issued within the last six (06) months"
+        },
+        {
+          "id": "bp_stamp",
+          "ar": "وصل دفع الطابع الجبائي (6,000 دج لـ 28 صفحة، أو 12,000 دج لـ 48 صفحة، أو 3,000 دج للطلبة والقصر)",
+          "fr": "Quittance du timbre fiscal (6 000 DA pour 28 pages, 12 000 DA pour 48 pages, 3 000 DA étudiants/mineurs)",
+          "en": "Tax stamp payment receipt (6,000 DZD for 28 pages, 12,000 DZD for 48 pages, 3,000 DZD students/minors)"
+        },
+        {
+          "id": "bp_work",
+          "ar": "شهادة عمل أو شهادة مدرسية للطلبة أو شهادة انتساب للضمان الاجتماعي حسب الحالة",
+          "fr": "Attestation de travail, certificat de scolarité pour les étudiants ou justificatif de situation",
+          "en": "Employment certificate, school/university enrollment certificate, or status proof"
+        },
+        {
+          "id": "bp_photos",
+          "ar": "صورتان (02) شمسيتان للهوية حديثتان بخلفية موحدة وبدون إطار",
+          "fr": "Deux (02) photos d'identité récentes en couleur sur fond uni et sans bordure",
+          "en": "Two (02) recent color passport-style ID photos with a plain background"
+        },
+        {
+          "id": "bp_blood",
+          "ar": "نسخة من بطاقة فصيلة الدم (إن لم تكن مسجلة مسبقاً في النظام البيومتري)",
+          "fr": "Copie de la carte de groupage sanguin (si non enregistrée dans le système biométrique)",
+          "en": "Copy of blood type card (if not already recorded in the biometric system)"
+        },
+        {
+          "id": "bp_old",
+          "ar": "جواز السفر المنتهي الصلاحية أو تصريح بالضياع/السرقة عند التجديد",
+          "fr": "Ancien passeport arrivé à expiration ou déclaration de perte/vol en cas de renouvellement",
+          "en": "Expired passport or police loss/theft declaration (for renewals/replacements)"
+        }
+      ],
+      "steps": [
+        {
+          "ar": "تحميل استمارة الطلب الرسمية من موقع وزارة الداخلية وملؤها بدقة بالحروف العربية واللاتينية.",
+          "fr": "Télécharger le formulaire officiel sur le site du Ministère de l'Intérieur et le remplir en arabe et en caractères latins.",
+          "en": "Download the official form from the Ministry of Interior portal and complete it in Arabic and Latin script."
+        },
+        {
+          "ar": "اقتناء الطابع الجبائي المناسب من قباضة الضرائب (6,000 دج العادي / 25,000 دج للإجراء السريع 5 أيام).",
+          "fr": "Acquérir la quittance fiscale auprès de la recette des impôts (6 000 DA standard / 25 000 DA procédure accélérée).",
+          "en": "Purchase the appropriate tax stamp receipt at the tax office (6,000 DZD standard / 25,000 DZD 5-day express)."
+        },
+        {
+          "ar": "إيداع الملف شخصياً بمصلحة البيومتري في البلدية أو الدائرة لأخذ البصمات والصورة الرقمية.",
+          "fr": "Déposer le dossier en personne au service biométrique de l'APC ou de la Daïra pour la capture photo et empreintes.",
+          "en": "Submit the dossier in person at your municipal (APC) or Daïra biometric desk for fingerprints and digital photo."
+        },
+        {
+          "ar": "متابعة حالة جاهزية الجواز عبر البوابة الإلكترونية برقم الوصل ثم استلامه شخصياً.",
+          "fr": "Suivre l'état d'avancement en ligne avec le numéro du récépissé puis retirer le passeport en personne.",
+          "en": "Track passport production status online using your receipt number, then pick it up in person."
+        }
+      ],
+      "estimated_fees_dzd": 6000,
+      "fees_note": {
+        "ar": "6,000 دج (28 صفحة) • 12,000 دج (48 صفحة) • 3,000 دج للقصر والطلبة • 25,000 دج للإجراء الاستعجالي",
+        "fr": "6 000 DA (28 pages) • 12 000 DA (48 pages) • 3 000 DA mineurs/étudiants • 25 000 DA accéléré",
+        "en": "6,000 DZD (28 pages) • 12,000 DZD (48 pages) • 3,000 DZD minors/students • 25,000 DZD express"
+      },
+      "processing_time": {
+        "ar": "من 7 إلى 15 يوماً (أو 5 أيام بالإجراء الاستعجالي)",
+        "fr": "7 à 15 jours (ou 5 jours en procédure accélérée)",
+        "en": "7 to 15 days (or 5 days via accelerated service)"
+      },
+      "official_source_name": {
+        "ar": "وزارة الداخلية والجماعات المحلية والتهيئة العمرانية",
+        "fr": "Ministère de l'Intérieur, des Collectivités Locales et de l'Aménagement du Territoire",
+        "en": "Ministry of Interior, Local Authorities and National Planning"
+      },
+      "official_source_url": "https://services.interieur.gov.dz",
+      "keywords": ["passeport", "passport", "جواز", "سفر", "بيومتري", "biometrique", "28", "48"]
+    },
+    {
+      "id": "cnibe_national_id",
+      "category": {
+        "ar": "الوثائق البيومترية والسفر",
+        "fr": "Documents Biométriques & Voyage",
+        "en": "Biometric Documents & Travel"
+      },
+      "title": {
+        "ar": "بطاقة التعريف الوطنية البيومترية (CNIBE)",
+        "fr": "Carte Nationale d'Identité Biométrique (CNIBE)",
+        "en": "CNIBE Biometric National ID Card"
+      },
+      "summary": {
+        "ar": "استخراج بطاقة التعريف الوطنية البيومترية الإلكترونية عبر الإنترنت لحاملي الجواز البيومتري أو عبر البلدية.",
+        "fr": "Demande de la Carte Nationale d'Identité Biométrique Électronique en ligne (avec passeport biométrique) ou à l'APC.",
+        "en": "Obtain the Electronic Biometric National ID Card (CNIBE) online (if holding a biometric passport) or at your APC."
+      },
+      "required_documents": [
+        {
+          "id": "cnibe_form",
+          "ar": "استمارة الطلب مملوءة وممضاة (أو الطلب مباشرة عبر الإنترنت بدون ملف ورقي لحاملي الجواز البيومتري)",
+          "fr": "Formulaire rempli et signé (ou demande directe en ligne sans dossier papier pour les détenteurs d'un passeport biométrique)",
+          "en": "Completed application form (or paperless online request if you already hold a biometric passport)"
+        },
+        {
+          "id": "cnibe_12s",
+          "ar": "شهادة الميلاد الخاصة 12خ (عند طلب أول وثيقة بيومترية فقط)",
+          "fr": "Acte de naissance spécial 12S (uniquement lors d'une toute première demande biométrique)",
+          "en": "Special Birth Certificate 12S (only for first-time biometric applicants)"
+        },
+        {
+          "id": "cnibe_nationality",
+          "ar": "شهادة الجنسية الجزائرية (عند طلب البطاقة لأول مرة دون جواز بيومتري)",
+          "fr": "Certificat de nationalité algérienne (uniquement pour une première demande sans passeport biométrique)",
+          "en": "Algerian nationality certificate (first-time applicants without a biometric passport)"
+        },
+        {
+          "id": "cnibe_residence",
+          "ar": "بطاقة إقامة يقل تاريخ إصدارها عن ستة (06) أشهر",
+          "fr": "Certificat de résidence datant de moins de six (06) mois",
+          "en": "Residence certificate issued within the last six (06) months"
+        },
+        {
+          "id": "cnibe_photos",
+          "ar": "صورتان (02) شمسيتان للهوية بالألوان وحديثتان",
+          "fr": "Deux (02) photos d'identité récentes en couleur",
+          "en": "Two (02) recent color ID photos"
+        },
+        {
+          "id": "cnibe_blood",
+          "ar": "نسخة من بطاقة فصيلة الدم",
+          "fr": "Copie de la carte de groupage sanguin",
+          "en": "Copy of blood group card"
+        },
+        {
+          "id": "cnibe_old",
+          "ar": "بطاقة التعريف القديمة المنتهية أو تصريح بالضياع مع طابع جبائي 1,000 دج في حالة الضياع أو الإتلاف",
+          "fr": "Ancienne carte expirée ou déclaration de perte accompagnée d'un timbre fiscal de 1 000 DA en cas de perte/détérioration",
+          "en": "Expired ID card or loss report with a 1,000 DZD tax stamp in case of loss or damage"
+        }
+      ],
+      "steps": [
+        {
+          "ar": "إذا كنت تملك جواز سفر بيومترياً: ادخل إلى بوابة وزارة الداخلية وأدخل رقم التعريف الوطني (NIN) ورقم الجواز لطلب البطاقة دون ملف.",
+          "fr": "Si vous possédez un passeport biométrique : demandez la CNIBE directement en ligne avec votre NIN et numéro de passeport.",
+          "en": "If you already hold a biometric passport: apply online on the Ministry of Interior portal using your NIN and passport number."
+        },
+        {
+          "ar": "لطلب البطاقة لأول مرة: حضّر الوثائق المذكورة وتوجه إلى مصلحة البيومتري بالبلدية لأخذ البصمات والصورة.",
+          "fr": "Pour une première demande sans titre biométrique : déposez le dossier à l'APC pour la prise d'empreintes et photo.",
+          "en": "For first-time applicants without a biometric passport: submit the dossier in person at your local APC biometric counter."
+        },
+        {
+          "ar": "انتظر رسالة نصية قصيرة (SMS) تؤكد جاهزية البطاقة أو تابع الطلب عبر الإنترنت.",
+          "fr": "Attendez le SMS de notification de disponibilité ou suivez l'état de votre carte en ligne.",
+          "en": "Wait for the SMS notification or check production status online."
+        },
+        {
+          "ar": "توجه لاستلام البطاقة مرفقاً بوصل الإيداع واستلم رمز PIN الخاص بالشريحة الإلكترونية.",
+          "fr": "Retirez votre carte en présentant le récépissé et conservez le pli contenant le code PIN électronique.",
+          "en": "Collect your CNIBE card in person with your receipt and keep your sealed electronic PIN envelope safe."
+        }
+      ],
+      "estimated_fees_dzd": 0,
+      "fees_note": {
+        "ar": "مجانية (0 دج) عند الإصدار الأول أو التجديد العادي • 1,000 دج في حالة الضياع أو الإتلاف",
+        "fr": "Gratuite (0 DA) en première demande ou renouvellement normal • 1 000 DA en cas de perte ou détérioration",
+        "en": "Free (0 DZD) for first issuance or normal renewal • 1,000 DZD in case of loss or damage"
+      },
+      "processing_time": {
+        "ar": "من 7 إلى 15 يوماً",
+        "fr": "7 à 15 jours",
+        "en": "7 to 15 days"
+      },
+      "official_source_name": {
+        "ar": "بوابة الخدمات الإلكترونية لوزارة الداخلية",
+        "fr": "Portail des Services Électroniques du Ministère de l'Intérieur",
+        "en": "Ministry of Interior E-Services Portal"
+      },
+      "official_source_url": "https://services.interieur.gov.dz",
+      "keywords": ["cnibe", "cni", "carte nationale", "identite", "بطاقة التعريف", "هوية", "nin", "بيومترية"]
+    },
+    {
+      "id": "driving_license",
+      "category": {
+        "ar": "النقل ورخص السياقة",
+        "fr": "Transport & Permis de Conduire",
+        "en": "Transport & Driving"
+      },
+      "title": {
+        "ar": "رخصة السياقة البيومترية",
+        "fr": "Permis de Conduire Biométrique",
+        "en": "Biometric Driving License"
+      },
+      "summary": {
+        "ar": "ملف استخراج رخصة السياقة البيومترية بالتنقيط للمترشحين الجدد أو تجديد الرخصة المنتهية الصلاحية.",
+        "fr": "Dossier d'obtention ou de renouvellement du permis de conduire biométrique à points.",
+        "en": "Application or renewal dossier for the Algerian biometric point-based driving license."
+      },
+      "required_documents": [
+        {
+          "id": "dl_form",
+          "ar": "استمارة طلب رخصة السياقة مملوءة وممضاة من طرف المعني",
+          "fr": "Formulaire officiel de demande de permis de conduire rempli et signé",
+          "en": "Completed and signed official driving license application form"
+        },
+        {
+          "id": "dl_medical",
+          "ar": "شهادة طبية تثبت الأهلية البدنية والبصرية للسياقة (النموذج الرسمي يقل عن 3 أشهر)",
+          "fr": "Certificat médical d'aptitude physique et visuelle à la conduite (formulaire réglementaire < 3 mois)",
+          "en": "Official medical & vision fitness certificate for driving (less than 3 months old)"
+        },
+        {
+          "id": "dl_residence",
+          "ar": "بطاقة إقامة سارية المفعول (أقل من 6 أشهر)",
+          "fr": "Certificat de résidence en cours de validité (moins de 6 mois)",
+          "en": "Valid residence certificate (issued within 6 months)"
+        },
+        {
+          "id": "dl_cnibe",
+          "ar": "نسخة من بطاقة التعريف الوطنية البيومترية (CNIBE) تحمل رقم التعريف الوطني",
+          "fr": "Copie de la Carte Nationale d'Identité Biométrique (CNIBE) comportant le NIN",
+          "en": "Copy of Biometric National ID Card (CNIBE) showing your NIN"
+        },
+        {
+          "id": "dl_blood",
+          "ar": "نسخة من بطاقة فصيلة الدم",
+          "fr": "Copie de la carte de groupage sanguin",
+          "en": "Copy of blood group card"
+        },
+        {
+          "id": "dl_photos",
+          "ar": "أربع (04) صور شمسية حديثة للهوية بخلفية موحدة",
+          "fr": "Quatre (04) photos d'identité récentes sur fond uni",
+          "en": "Four (04) recent ID photos on a plain background"
+        },
+        {
+          "id": "dl_stamp",
+          "ar": "طابع جبائي بقيمة 500 دج للتجديد (أو حقوق الامتحان والطابع للمترشحين الجدد)",
+          "fr": "Timbre fiscal de 500 DA pour le renouvellement (ou timbres réglementaires d'examen pour nouveau candidat)",
+          "en": "500 DZD revenue stamp for renewal (or exam stamps for new driving school candidates)"
+        },
+        {
+          "id": "dl_exam_or_old",
+          "ar": "شهادة النجاح من مدرسة تعليم السياقة (للجدد) أو الرخصة القديمة الأصلية (للتجديد)",
+          "fr": "Attestation de réussite à l'examen (nouveaux) ou ancien permis original (renouvellement)",
+          "en": "Driving exam pass certificate (new drivers) or original expiring license (renewals)"
+        }
+      ],
+      "steps": [
+        {
+          "ar": "إجراء الفحص الطبي العام وفحص النظر لدى طبيب معتمد والحصول على الشهادة الطبية الرسمية.",
+          "fr": "Effectuer la visite médicale d'aptitude auprès d'un médecin agréé sur l'imprimé officiel.",
+          "en": "Complete a medical and eyesight checkup with a licensed physician using the official form."
+        },
+        {
+          "ar": "للمترشحين الجدد: التسجيل في مدرسة تعليم السياقة واجتياز امتحانات قانون المرور والمناورات والسياقة.",
+          "fr": "Pour les nouveaux candidats : s'inscrire en auto-école et réussir les épreuves du code, créneau et conduite.",
+          "en": "For new drivers: enroll at an accredited driving school and pass theory, parking, and road tests."
+        },
+        {
+          "ar": "إيداع الملف الكامل بمصلحة رخص السياقة في البلدية أو الدائرة التابع لها مقر الإقامة.",
+          "fr": "Déposer le dossier complet au guichet des permis de conduire de l'APC ou de la Daïra de résidence.",
+          "en": "Submit the complete dossier at the driving license counter of your local APC or Daïra."
+        },
+        {
+          "ar": "استلام وصل الإيداع المؤقت ثم سحب رخصة السياقة البيومترية عند جاهزيتها.",
+          "fr": "Récupérer le récépissé provisoire puis retirer le permis biométrique dès sa disponibilité.",
+          "en": "Receive your temporary receipt, then pick up the biometric driving card once issued."
+        }
+      ],
+      "estimated_fees_dzd": 500,
+      "fees_note": {
+        "ar": "500 دج طابع جبائي للتجديد (دون احتساب تكاليف مدرسة السياقة وطوابع الامتحان للمترشحين الجدد)",
+        "fr": "500 DA de timbre fiscal pour renouvellement (hors frais d'auto-école et timbres d'examen pour nouveaux candidats)",
+        "en": "500 DZD tax stamp for renewal (excluding driving school tuition & exam stamps for first-time applicants)"
+      },
+      "processing_time": {
+        "ar": "من 10 إلى 21 يوماً بعد إيداع الملف الإداري",
+        "fr": "10 à 21 jours après le dépôt du dossier administratif",
+        "en": "10 to 21 days after administrative submission"
+      },
+      "official_source_name": {
+        "ar": "وزارة الداخلية والجماعات المحلية - مصلحة التنقلات",
+        "fr": "Ministère de l'Intérieur - Service de la Circulation",
+        "en": "Ministry of Interior - Traffic & Licensing Services"
+      },
+      "official_source_url": "https://services.interieur.gov.dz",
+      "keywords": ["permis", "conduire", "driving", "license", "رخصة", "سياقة", "قيادة", "auto ecole"]
+    },
+    {
+      "id": "birth_certificate_12s",
+      "category": {
+        "ar": "الحالة المدنية والأسرة",
+        "fr": "État Civil & Famille",
+        "en": "Civil Status & Family"
+      },
+      "title": {
+        "ar": "شهادة الميلاد الخاصة (12خ / 12S)",
+        "fr": "Acte de Naissance Spécial (12S)",
+        "en": "Special Birth Certificate (12S)"
+      },
+      "summary": {
+        "ar": "شهادة الميلاد المؤمّنة الخاصة (12خ) الصادرة لمرة واحدة في العمر لاستخراج أول وثيقة بيومترية.",
+        "fr": "Extrait de naissance sécurisé 12S délivré pour la constitution d'un premier dossier biométrique.",
+        "en": "Secured special birth certificate (12S) used when applying for your first Algerian biometric document."
+      },
+      "required_documents": [
+        {
+          "id": "b12s_birth12",
+          "ar": "نسخة من شهادة الميلاد العادية رقم 12 أو الدفتر العائلي لمطابقة البيانات باللغتين العربية واللاتينية",
+          "fr": "Copie de l'acte de naissance ordinaire n°12 ou du livret de famille pour vérifier l'orthographe arabe et latine",
+          "en": "Regular birth certificate n°12 or family booklet to verify Arabic and Latin spelling"
+        },
+        {
+          "id": "b12s_id",
+          "ar": "بطاقة هوية سارية المفعول للمعني (أو بطاقة الولي الشرعي بالنسبة للقصر)",
+          "fr": "Pièce d'identité en cours de validité du demandeur (ou du tuteur légal pour un mineur)",
+          "en": "Valid identity document of the applicant (or legal guardian's ID for minors)"
+        },
+        {
+          "id": "b12s_online_ref",
+          "ar": "رقم تسجيل الطلب الإلكتروني (في حال تقديم الطلب عن بعد عبر بوابة الحالة المدنية)",
+          "fr": "Numéro d'enregistrement de la demande en ligne (en cas de pré-demande via le portail d'état civil)",
+          "en": "Online request reference number (if pre-requested on the Ministry of Interior civil status portal)"
+        }
+      ],
+      "steps": [
+        {
+          "ar": "تحقق من كتابة اسمك ولقبك بالحروف اللاتينية في شهادة الميلاد العادية رقم 12 قبل الطلب.",
+          "fr": "Vérifiez l'orthographe exacte de vos nom et prénom en caractères latins sur votre acte n°12.",
+          "en": "Verify the exact Latin spelling of your first and last name on your regular n°12 birth certificate."
+        },
+        {
+          "ar": "تقدم بطلب شهادة 12خ عبر بوابة الحالة المدنية لوزارة الداخلية أو مباشرة لدى شباك أي بلدية مرتبطة بالسجل الوطني الآلي.",
+          "fr": "Effectuez la demande en ligne sur le portail de l'état civil ou directement au guichet de toute APC reliée au registre national.",
+          "en": "Request the 12S online via the Ministry of Interior portal or at any APC connected to the National Civil Registry."
+        },
+        {
+          "ar": "بالنسبة للمولودين بالخارج: يمكن طلب شهادة 12خ عبر البوابة المخصصة بوزارة الشؤون الخارجية والقنصليات.",
+          "fr": "Pour les citoyens nés à l'étranger : la demande peut s'effectuer via le service consulaire / portail 12S du MAE.",
+          "en": "For citizens born abroad: request 12S via your Algerian consulate or the Ministry of Foreign Affairs 12S portal."
+        },
+        {
+          "ar": "احتفظ بنسخة 12خ بعناية، فبعد استخراج بطاقة التعريف البيومترية لن تُطالب بها مجدداً بفضل رقم التعريف الوطني (NIN).",
+          "fr": "Conservez précieusement le 12S ; une fois titulaire de la CNIBE, le NIN remplace définitivement le 12S.",
+          "en": "Keep the 12S safe; once you obtain your CNIBE card, your NIN permanently replaces future 12S requirements."
+        }
+      ],
+      "estimated_fees_dzd": 0,
+      "fees_note": {
+        "ar": "مجانية بالكامل (0 دج)",
+        "fr": "Entièrement gratuite (0 DA)",
+        "en": "Completely free (0 DZD)"
+      },
+      "processing_time": {
+        "ar": "فوري في شباك البلدية (أو من 24 إلى 72 ساعة عبر الطلب الإلكتروني)",
+        "fr": "Immédiat au guichet APC (ou 24 à 72 heures via demande en ligne)",
+        "en": "Immediate at APC counter (or 24 to 72 hours when requested online)"
+      },
+      "official_source_name": {
+        "ar": "الحالة المدنية - وزارة الداخلية والجماعات المحلية",
+        "fr": "État Civil - Ministère de l'Intérieur et des Collectivités Locales",
+        "en": "Civil Status - Ministry of Interior and Local Authorities"
+      },
+      "official_source_url": "https://services.interieur.gov.dz",
+      "keywords": ["12s", "12خ", "12 خ", "acte de naissance", "birth certificate", "شهادة الميلاد", "حالة مدنية"]
+    },
+    {
+      "id": "marriage_dossier",
+      "category": {
+        "ar": "الحالة المدنية والأسرة",
+        "fr": "État Civil & Famille",
+        "en": "Civil Status & Family"
+      },
+      "title": {
+        "ar": "ملف عقد الزواج المدني",
+        "fr": "Dossier d'Acte de Mariage Civil",
+        "en": "Civil Marriage Registration Dossier"
+      },
+      "summary": {
+        "ar": "الوثائق والإجراءات القانونية لإبرام وتسجيل عقد الزواج المدني لدى ضابط الحالة المدنية بالبلدية (أو الموثق).",
+        "fr": "Pièces et démarches légales pour l'établissement et l'enregistrement de l'acte de mariage à l'APC (ou chez le notaire).",
+        "en": "Required documents and legal steps to register a civil marriage contract at the municipality (APC) or notary."
+      },
+      "required_documents": [
+        {
+          "id": "mar_birth",
+          "ar": "شهادة ميلاد أصلية لكل من الخاطبين لا يتجاوز تاريخ استخراجها ثلاثة (03) أشهر (غير مشطوبة)",
+          "fr": "Extrait d'acte de naissance original de chacun des futurs époux datant de moins de trois (03) mois",
+          "en": "Original birth certificate for both prospective spouses issued within the last three (03) months"
+        },
+        {
+          "id": "mar_residence",
+          "ar": "بطاقة إقامة تثبت إقامة أحد الزوجين في البلدية التي سيُبرم فيها العقد",
+          "fr": "Certificat de résidence justifiant le domicile de l'un des futurs époux dans la commune du mariage",
+          "en": "Residence certificate proving that at least one spouse resides in the municipality of registration"
+        },
+        {
+          "id": "mar_medical",
+          "ar": "شهادة طبية لما قبل الزواج لكل من الطرفين لا يتجاوز تاريخها ثلاثة (03) أشهر",
+          "fr": "Certificat médical prénuptial pour chacun des deux futurs époux datant de moins de trois (03) mois",
+          "en": "Pre-marital medical certificate for both prospective spouses (less than 3 months old)"
+        },
+        {
+          "id": "mar_ids",
+          "ar": "بطاقات التعريف الوطنية سارية المفعول للزوجين، والولي الشرعي، وشاهدين بالغين راشدين (+نسخ منها)",
+          "fr": "Pièces d'identité en cours de validité des époux, du tuteur légal (Wali) et de deux témoins majeurs (+ copies)",
+          "en": "Valid National ID cards of both spouses, legal guardian (Wali), and two adult witnesses (+ copies)"
+        },
+        {
+          "id": "mar_special_auth",
+          "ar": "رخصة الزواج من الهيئة المستخدمة (لأفراد الجيش والأمن الوطني والحماية المدنية والجمارك إن وجدت)",
+          "fr": "Autorisation préalable de mariage de l'employeur (pour les corps constitués : ANP, Sûreté, Douanes, Protection Civile)",
+          "en": "Employer marriage authorization (if either party serves in military, police, customs, or civil protection)"
+        },
+        {
+          "id": "mar_divorce_widow",
+          "ar": "وثيقة الطلاق النهائية أو شهادة وفاة الزوج السابق عند الاقتضاء، أو رخصة الولاية للزواج المختلط",
+          "fr": "Jugement de divorce définitif, acte de décès du précédent conjoint le cas échéant, ou autorisation de Wilaya (mariage mixte)",
+          "en": "Final divorce decree or previous spouse's death certificate (if applicable), or Wilaya permit for mixed marriage"
+        }
+      ],
+      "steps": [
+        {
+          "ar": "إجراء الفحوصات الطبية لما قبل الزواج لكلا الطرفين واستخراج الشهادات الطبية القانونية (صالحة لـ 3 أشهر).",
+          "fr": "Effectuer les examens médicaux prénuptiaux pour les deux futurs époux (validité de 3 mois).",
+          "en": "Complete pre-marital medical examinations for both spouses (valid for 3 months)."
+        },
+        {
+          "ar": "التقدم إلى مصلحة الحالة المدنية بالبلدية لمراجعة الملف الإداري وحجز موعد إبرام العقد.",
+          "fr": "Présenter le dossier complet au service d'état civil de l'APC pour vérification et prise de rendez-vous.",
+          "en": "Present the complete dossier at the APC civil status office to verify documents and book a registration date."
+        },
+        {
+          "ar": "الحضور الشخصي للزوجين والولي الشرعي والشاهدين في الموعد المحدد مصحوبين ببطاقات الهوية الأصلية.",
+          "fr": "Présence obligatoire des deux époux, du Wali et des deux témoins le jour fixé munis de leurs pièces d'identité originales.",
+          "en": "Attend in person on the scheduled date with both spouses, Wali, and two witnesses holding original IDs."
+        },
+        {
+          "ar": "التوقيع في سجل الحالة المدنية واستلام الدفتر العائلي وعقد الزواج الرسمي فور التسجيل.",
+          "fr": "Signer le registre des mariages et retirer immédiatement le livret de famille ainsi que l'extrait d'acte de mariage.",
+          "en": "Sign the civil marriage register and receive the official Family Booklet (Livret de famille) and marriage certificate."
+        }
+      ],
+      "estimated_fees_dzd": 0,
+      "fees_note": {
+        "ar": "مجاني (0 دج) لدى مصالح البلدية (تُطبق أتعاب التوثيق فقط في حال إبرام العقد لدى موثق خاص)",
+        "fr": "Gratuit (0 DA) à l'APC (honoraires notariaux applicables uniquement si célébré devant notaire)",
+        "en": "Free (0 DZD) at the municipality / APC (notary fees apply only if executed before a private notary)"
+      },
+      "processing_time": {
+        "ar": "من 3 إلى 10 أيام لتحديد الموعد، وتسليم الدفتر العائلي فوري يوم العقد",
+        "fr": "3 à 10 jours pour le rendez-vous ; remise immédiate du livret de famille le jour de l'acte",
+        "en": "3 to 10 days for scheduling; Family Booklet delivered immediately upon signing"
+      },
+      "official_source_name": {
+        "ar": "وزارة الداخلية والجماعات المحلية - مصلحة الحالة المدنية",
+        "fr": "Ministère de l'Intérieur - Service de l'État Civil",
+        "en": "Ministry of Interior - Civil Status Office"
+      },
+      "official_source_url": "https://services.interieur.gov.dz",
+      "keywords": ["mariage", "marriage", "زواج", "عقد الزواج", "دفتر عائلي", "livret de famille", "prenuptial"]
+    },
+    {
+      "id": "criminal_record",
+      "category": {
+        "ar": "العدالة والوثائق القضائية",
+        "fr": "Justice & Documents Judiciaires",
+        "en": "Justice & Legal Records"
+      },
+      "title": {
+        "ar": "صحيفة السوابق العدلية (رقم 3)",
+        "fr": "Casier Judiciaire (Bulletin n°3)",
+        "en": "Criminal Record Certificate (Bulletin n°3)"
+      },
+      "summary": {
+        "ar": "استخراج صحيفة السوابق العدلية القسيمة رقم 3 مجاناً عبر بوابة وزارة العدل الإلكترونية أو من شباك المحكمة.",
+        "fr": "Obtention de l'extrait du casier judiciaire (Bulletin n°3) gratuitement en ligne ou au guichet du tribunal.",
+        "en": "Obtain Criminal Record Extract (Bulletin n°3) free online via the Ministry of Justice portal or at any Court."
+      },
+      "required_documents": [
+        {
+          "id": "cr_id",
+          "ar": "بطاقة التعريف الوطنية (CNIBE) أو جواز السفر ساري المفعول",
+          "fr": "Carte Nationale d'Identité (CNIBE) ou passeport en cours de validité",
+          "en": "Valid National ID Card (CNIBE) or passport"
+        },
+        {
+          "id": "cr_birth_info",
+          "ar": "معلومات شهادة الميلاد ورقم عقد الميلاد للتسجيل في الشباك الإلكتروني لوزارة العدل",
+          "fr": "Informations d'état civil (numéro d'acte de naissance) pour l'inscription au guichet électronique",
+          "en": "Birth certificate details (act number) for registration on the Ministry of Justice e-portal"
+        },
+        {
+          "id": "cr_phone",
+          "ar": "رقم هاتف نقال شخصي مفعل لاستلام رمز التأكيد وكلمة المرور عبر رسالة قصيرة (SMS)",
+          "fr": "Numéro de téléphone mobile personnel actif pour recevoir le code d'authentification par SMS",
+          "en": "Active personal mobile number to receive the SMS verification password"
+        },
+        {
+          "id": "cr_stamp_court",
+          "ar": "طابع جبائي بقيمة 30 دج (يُطلب فقط عند السحب الورقي المباشر من شباك المحكمة، ومعفى إلكترونياً)",
+          "fr": "Timbre fiscal de 30 DA (uniquement au guichet physique du tribunal ; exonéré en ligne)",
+          "en": "30 DZD tax stamp (only if requested physically at a court counter; exempt online)"
+        }
+      ],
+      "steps": [
+        {
+          "ar": "للاستخراج الفوري عبر الإنترنت: ادخل إلى بوابة الخدمات الإلكترونية لوزارة العدل وسجل بيانات الهوية ورقم الهاتف.",
+          "fr": "En ligne : accédez au portail électronique du Ministère de la Justice et renseignez votre identité et téléphone.",
+          "en": "Online: open the Ministry of Justice e-services portal and submit your civil status details and mobile number."
+        },
+        {
+          "ar": "أكد حسابك بالرمز المرسل عبر SMS وحمّل صحيفة السوابق العدلية رقم 3 بصيغة PDF موقعة إلكترونياً برمز QR.",
+          "fr": "Validez par code SMS et téléchargez immédiatement le Bulletin n°3 signé électroniquement avec code QR.",
+          "en": "Verify with the SMS code and immediately download your digitally signed PDF Bulletin n°3 featuring a verifiable QR code."
+        },
+        {
+          "ar": "للاستخراج من المحكمة: تقدم إلى شباك أي محكمة عبر الوطن مصحوباً ببطاقة الهوية وطابع جبائي 30 دج.",
+          "fr": "Au tribunal : présentez-vous au guichet de n'importe quel tribunal avec votre pièce d'identité et un timbre de 30 DA.",
+          "en": "In person: visit the counter of any court nationwide with your ID card and a 30 DZD fiscal stamp."
+        }
+      ],
+      "estimated_fees_dzd": 0,
+      "fees_note": {
+        "ar": "مجانية (0 دج) عبر الإنترنت • 30 دج طابع جبائي عند السحب من شباك المحكمة",
+        "fr": "Gratuit (0 DA) en ligne • Timbre fiscal de 30 DA au guichet du tribunal",
+        "en": "Free (0 DZD) online • 30 DZD tax stamp at physical court counters"
+      },
+      "processing_time": {
+        "ar": "فوري (خلال دقائق عبر الإنترنت أو في نفس اليوم بالمحكمة)",
+        "fr": "Immédiat (en quelques minutes en ligne ou le jour même au tribunal)",
+        "en": "Immediate (within minutes online or same day at court)"
+      },
+      "official_source_name": {
+        "ar": "وزارة العدل - الشباك الإلكتروني الوطني",
+        "fr": "Ministère de la Justice - Guichet Électronique National",
+        "en": "Ministry of Justice - National E-Counter"
+      },
+      "official_source_url": "https://www.mjustice.dz",
+      "keywords": ["casier", "judiciaire", "bulletin 3", "criminal record", "صحيفة", "السوابق", "العدلية", "عدلية", "محكمة"]
+    },
+    {
+      "id": "tasdik_legalization",
+      "category": {
+        "ar": "الشؤون الخارجية والتصديق",
+        "fr": "Affaires Étrangères & Légalisation",
+        "en": "Foreign Affairs & Legalization"
+      },
+      "title": {
+        "ar": "التصديق على الوثائق بالخارجية (T@SDIK)",
+        "fr": "Légalisation au Ministère des Affaires Étrangères (T@SDIK)",
+        "en": "T@SDIK Foreign Affairs Document Legalization"
+      },
+      "summary": {
+        "ar": "إجراءات التصديق القنصلي على الشهادات والوثائق الإدارية الموجهة للاستعمال في الخارج عبر خدمة تصديق (T@SDIK).",
+        "fr": "Procédure de légalisation des documents publics algériens destinés à l'étranger auprès du MAE (service T@SDIK).",
+        "en": "Consular legalization of Algerian official documents intended for use abroad via the MFA T@SDIK service."
+      },
+      "required_documents": [
+        {
+          "id": "tas_original",
+          "ar": "الوثيقة الأصلية مصادق عليها مسبقاً من الوزارة الوصية المختصة (التعليم العالي، العدل، الداخلية/الولاية، التجارة، الصحة...)",
+          "fr": "Document original préalablement authentifié par le ministère sectoriel compétent (MESRS, Justice, Wilaya, Santé, Commerce...)",
+          "en": "Original document pre-authenticated by the relevant sectoral ministry (Higher Education, Justice, Wilaya, Health, Commerce...)"
+        },
+        {
+          "id": "tas_id",
+          "ar": "بطاقة التعريف الوطنية البيومترية أو جواز السفر ساري المفعول للمعني",
+          "fr": "Carte Nationale d'Identité Biométrique (CNIBE) ou passeport en cours de validité",
+          "en": "Valid Biometric National ID (CNIBE) or passport of the applicant"
+        },
+        {
+          "id": "tas_stamp",
+          "ar": "طابع جبائي بقيمة 20 دج عن كل وثيقة يراد التصديق عليها",
+          "fr": "Timbre fiscal de 20 DA pour chaque document soumis à la légalisation",
+          "en": "20 DZD revenue stamp for each document to be legalized"
+        },
+        {
+          "id": "tas_booking",
+          "ar": "وصل التسجيل القبلي الرقمي عبر منصة T@SDIK التابعة لوزارة الشؤون الخارجية (عند تفعيل الحجز المسبق)",
+          "fr": "Récépissé de pré-enregistrement numérique via la plateforme T@SDIK du MAE",
+          "en": "Digital pre-registration / appointment slip from the MFA T@SDIK platform"
+        },
+        {
+          "id": "tas_proxy",
+          "ar": "الدفتر العائلي (لأفراد العائلة المباشرين) أو وكالة موثقة في حال نيابة شخص آخر عن صاحب الوثيقة",
+          "fr": "Livret de famille (parents proches) ou procuration notariée si le dépôt est effectué par un tiers",
+          "en": "Family booklet (for immediate relatives) or notarized power of attorney if submitted by a representative"
+        }
+      ],
+      "steps": [
+        {
+          "ar": "المصادقة الأولية الإجبارية على الوثيقة لدى الهيئة المصدرة (مثلاً وزارة التعليم العالي للشهادات الجامعية، أو وزارة العدل للوثائق القضائية والمترجمة).",
+          "fr": "Faire pré-légaliser le document auprès du département ministériel émetteur (ex: MESRS pour diplômes, Justice pour traductions officielles).",
+          "en": "Obtain mandatory pre-authentication from the issuing ministry (e.g., MESRS for university diplomas, Ministry of Justice for sworn translations)."
+        },
+        {
+          "ar": "الولوج إلى موقع وزارة الشؤون الخارجية (خدمة T@SDIK) للاطلاع على شروط الإيداع والتسجيل القبلي عند الاقتضاء.",
+          "fr": "Consulter la rubrique T@SDIK sur le portail du Ministère des Affaires Étrangères pour le pré-enregistrement.",
+          "en": "Access the T@SDIK section on the Ministry of Foreign Affairs website to review requirements and pre-register."
+        },
+        {
+          "ar": "التوجه إلى شباك الحالة المدنية والتصديق بمقر وزارة الشؤون الخارجية (أو الملحقات الجهوية المعتمدة) مرفقاً بالطوابع الجبائية.",
+          "fr": "Se présenter aux guichets de légalisation du MAE (ou annexes régionales) muni des originaux et des timbres fiscaux de 20 DA.",
+          "en": "Present the originals and 20 DZD fiscal stamps at the MFA legalization counters (or authorized regional annexes)."
+        },
+        {
+          "ar": "استلام الوثائق المختومة بختم التصديق الرسمي لوزارة الشؤون الخارجية في نفس اليوم.",
+          "fr": "Retirer les documents revêtus du cachet officiel de légalisation du MAE le jour même.",
+          "en": "Collect your officially stamped and legalized documents on the same day."
+        }
+      ],
+      "estimated_fees_dzd": 20,
+      "fees_note": {
+        "ar": "20 دج طابع جبائي لكل وثيقة مصادق عليها",
+        "fr": "20 DA de timbre fiscal par document légalisé",
+        "en": "20 DZD revenue stamp per legalized document"
+      },
+      "processing_time": {
+        "ar": "في نفس اليوم (بضع ساعات بعد الإيداع)",
+        "fr": "Le jour même (quelques heures après le dépôt)",
+        "en": "Same day (within a few hours of submission)"
+      },
+      "official_source_name": {
+        "ar": "وزارة الشؤون الخارجية والجالية الوطنية بالخارج - خدمة تصديق",
+        "fr": "Ministère des Affaires Étrangères - Service T@SDIK",
+        "en": "Ministry of Foreign Affairs - T@SDIK Service"
+      },
+      "official_source_url": "https://www.mfa.gov.dz",
+      "keywords": ["tasdik", "t@sdik", "legalisation", "mae", "mfa", "تصديق", "خارجية", "الشؤون الخارجية", "apostille"]
+    },
+    {
+      "id": "residence_certificate",
+      "category": {
+        "ar": "الحالة المدنية والأسرة",
+        "fr": "État Civil & Famille",
+        "en": "Civil Status & Family"
+      },
+      "title": {
+        "ar": "بطاقة الإقامة",
+        "fr": "Certificat de Résidence",
+        "en": "Residence Certificate"
+      },
+      "summary": {
+        "ar": "استخراج بطاقة الإقامة من البلدية لإثبات العنوان الفعلي في الملفات الإدارية والبيومترية.",
+        "fr": "Délivrance du certificat de résidence auprès de l'APC pour justifier du domicile habituel.",
+        "en": "Obtain an official Residence Certificate from your local municipality (APC) as proof of address."
+      },
+      "required_documents": [
+        {
+          "id": "res_id",
+          "ar": "بطاقة التعريف الوطنية (CNIBE) أو وثيقة هوية رسمية سارية المفعول",
+          "fr": "Carte Nationale d'Identité (CNIBE) ou pièce d'identité officielle en cours de validité",
+          "en": "Valid National ID Card (CNIBE) or official identity document"
+        },
+        {
+          "id": "res_proof",
+          "ar": "وثيقة إثبات السكن باسم المعني (وصل كهرباء وغاز سونلغاز، أو فاتورة المياه، أو عقد ملكية، أو عقد إيجار موثق، أو وصل الكراء)",
+          "fr": "Justificatif de domicile au nom du demandeur (facture Sonelgaz, facture d'eau, acte de propriété, bail de location notarié ou quittance de loyer)",
+          "en": "Proof of housing in your name (Sonelgaz utility bill, water bill, property deed, notarized lease, or rent receipt)"
+        },
+        {
+          "id": "res_hosting",
+          "ar": "في حال الإقامة لدى الغير أو الوالدين: شهادة إيواء أو حضور المُؤوي مرفقاً ببطاقة هويته ووثيقة إثبات السكن",
+          "fr": "En cas d'hébergement : attestation d'hébergement (ou présence de l'hébergeant) avec sa pièce d'identité et son justificatif de domicile",
+          "en": "If hosted by parents/third party: hosting declaration (or host's presence) with host's ID and proof of address"
+        }
+      ],
+      "steps": [
+        {
+          "ar": "تحضير آخر فاتورة كهرباء/غاز أو ماء أو عقد السكن مع بطاقة الهوية الوطنية.",
+          "fr": "Munissez-vous de votre dernière facture d'électricité/gaz ou d'eau (ou titre de logement) et de votre pièce d'identité.",
+          "en": "Gather your latest electricity/gas or water bill (or housing deed/lease) along with your National ID."
+        },
+        {
+          "ar": "التوجه إلى شباك الحالة المدنية بالبلدية أو المندوبية البلدية التابع لها مقر السكن.",
+          "fr": "Présentez-vous au guichet de l'APC ou de l'annexe communale de votre lieu de résidence.",
+          "en": "Visit the civil status desk at the APC or municipal annex covering your neighborhood."
+        },
+        {
+          "ar": "استلام بطاقة الإقامة موقعة ومختومة فوراً (صالحة لمدة 6 أشهر في الملفات الإدارية).",
+          "fr": "Retirez immédiatement votre certificat de résidence signé et cacheté (valable 6 mois pour les dossiers administratifs).",
+          "en": "Receive your signed and stamped Residence Certificate on the spot (valid for 6 months)."
+        }
+      ],
+      "estimated_fees_dzd": 0,
+      "fees_note": {
+        "ar": "مجانية (0 دج) أو رسم بلدي رمزي حسب الحالة",
+        "fr": "Gratuit (0 DA) en guichet communal",
+        "en": "Free (0 DZD) at municipal counters"
+      },
+      "processing_time": {
+        "ar": "فوري في شباك البلدية",
+        "fr": "Immédiat au guichet de l'APC",
+        "en": "Immediate at APC counter"
+      },
+      "official_source_name": {
+        "ar": "وزارة الداخلية والجماعات المحلية - مصالح البلدية",
+        "fr": "Ministère de l'Intérieur - Services Communaux (APC)",
+        "en": "Ministry of Interior - Municipal Services (APC)"
+      },
+      "official_source_url": "https://services.interieur.gov.dz",
+      "keywords": ["residence", "certificat de residence", "domicile", "بطاقة الإقامة", "شهادة إقامة", "اقامة", "سونلغاز", "sonelgaz"]
+    },
+    {
+      "id": "university_enrollment",
+      "category": {
+        "ar": "التعليم العالي والطلبة",
+        "fr": "Enseignement Supérieur & Étudiants",
+        "en": "Higher Education & Students"
+      },
+      "title": {
+        "ar": "التسجيل الجامعي النهائي (PROGRES)",
+        "fr": "Inscription Universitaire Définitive (PROGRES)",
+        "en": "University Enrollment (PROGRES)"
+      },
+      "summary": {
+        "ar": "التسجيل الجامعي الرقمي الأولي والنهائي لحاملي شهادة البكالوريا الجدد عبر أرضية PROGRES بدون ورق.",
+        "fr": "Procédure d'inscription universitaire numérique (zéro papier) des nouveaux bacheliers via la plateforme PROGRES.",
+        "en": "Zero-paper digital university orientation and final enrollment for new Baccalaureate holders on PROGRES."
+      },
+      "required_documents": [
+        {
+          "id": "uni_bac",
+          "ar": "كشف نقاط شهادة البكالوريا الأصلي (يحمل رقم التسجيل والرقم السري لولوج أرضية التوجيه)",
+          "fr": "Relevé de notes original du Baccalauréat (comportant le matricule et le code secret d'accès)",
+          "en": "Original Baccalaureate grade transcript (containing registration ID and secret code)"
+        },
+        {
+          "id": "uni_orientation",
+          "ar": "شهادة التوجيه الجامعي النهائي المستخرجة رقمياً من أرضية PROGRES",
+          "fr": "Attestation d'orientation universitaire téléchargée depuis la plateforme PROGRES",
+          "en": "University placement/orientation slip downloaded from the PROGRES platform"
+        },
+        {
+          "id": "uni_fee_receipt",
+          "ar": "وصل الدفع الإلكتروني لحقوق التسجيل الجامعي (200 دج) عبر البطاقة الذهبية أو بطاقة CIB",
+          "fr": "Reçu de paiement électronique des droits d'inscription (200 DA) par carte Edahabia ou CIB",
+          "en": "Electronic payment receipt of 200 DZD enrollment fees via Edahabia or CIB card"
+        },
+        {
+          "id": "uni_photo",
+          "ar": "صورة شمسية رقمية للهوية (و02 صور ورقية عند إيداع كشف البكالوريا الأصلي بالكلية بداية السنة)",
+          "fr": "Photo d'identité numérique (et 2 photos physiques lors du dépôt de l'original du relevé du BAC à la faculté)",
+          "en": "Digital ID photo (plus 2 printed photos when depositing the original BAC transcript at the faculty)"
+        },
+        {
+          "id": "uni_cnibe",
+          "ar": "بطاقة التعريف الوطنية البيومترية (CNIBE) لتفعيل بطاقة الطالب الرقمية على تطبيق Webetu",
+          "fr": "Carte Nationale d'Identité Biométrique (CNIBE) pour activer la carte d'étudiant numérique Webetu",
+          "en": "Biometric National ID (CNIBE) to activate the digital student card in the Webetu app"
+        }
+      ],
+      "steps": [
+        {
+          "ar": "الدخول إلى بوابة حاملي البكالوريا عبر نظام PROGRES باستخدام رقم التسجيل والرقم السري وملء بطاقة الرغبات.",
+          "fr": "Se connecter au portail d'orientation PROGRES avec le matricule et le code secret du BAC et saisir la fiche de vœux.",
+          "en": "Log in to the PROGRES orientation portal using your BAC ID and secret code to submit your program choices."
+        },
+        {
+          "ar": "الاطلاع على نتائج التوجيه وتأكيد التخصص الممنوح في الآجال المحددة من وزارة التعليم العالي.",
+          "fr": "Consulter les résultats d'affectation et confirmer son orientation dans les délais fixés par le MESRS.",
+          "en": "Check placement results and confirm your assigned university program within the official MESRS window."
+        },
+        {
+          "ar": "دفع حقوق التسجيل الجامعي (200 دج) وحقوق النقل والإيواء إلكترونياً عبر البطاقة الذهبية أو البنكية CIB.",
+          "fr": "Payer en ligne les droits d'inscription (200 DA) ainsi que le transport/hébergement par carte Edahabia ou CIB.",
+          "en": "Pay the 200 DZD registration fee (plus transport/dormitory fees if applicable) online via Edahabia or CIB."
+        },
+        {
+          "ar": "تحميل شهادة التسجيل وبطاقة الطالب الرقمية عبر تطبيق Webetu، ثم إيداع كشف نقاط البكالوريا الأصلي بالكلية عند الدخول الجامعي.",
+          "fr": "Télécharger le certificat de scolarité et la carte d'étudiant numérique sur Webetu, puis déposer l'original du BAC à la rentrée.",
+          "en": "Download your enrollment certificate and digital student ID on Webetu, and hand in the original BAC transcript at semester start."
+        }
+      ],
+      "estimated_fees_dzd": 200,
+      "fees_note": {
+        "ar": "200 دج حقوق التسجيل الجامعي السنوي (+150 دج للنقل الجامعي اختيارياً)",
+        "fr": "200 DA de droits d'inscription annuels (+ 150 DA transport universitaire optionnel)",
+        "en": "200 DZD annual university registration fee (+ 150 DZD optional university bus pass)"
+      },
+      "processing_time": {
+        "ar": "تسجيل فوري رقمياً وفق الرزنامة الوطنية للتسجيلات الجامعية",
+        "fr": "Validation numérique immédiate selon le calendrier national des inscriptions",
+        "en": "Instant digital confirmation according to the national academic calendar"
+      },
+      "official_source_name": {
+        "ar": "وزارة التعليم العالي والبحث العلمي - أرضية PROGRES",
+        "fr": "Ministère de l'Enseignement Supérieur et de la Recherche Scientifique - PROGRES",
+        "en": "Ministry of Higher Education and Scientific Research - PROGRES"
+      },
+      "official_source_url": "https://progres.mesrs.dz",
+      "keywords": ["universite", "inscription", "progres", "webetu", "bac", "تسجيل جامعي", "جامعة", "بكالوريا", "طالب"]
+    },
+    {
+      "id": "cnas_chifa_card",
+      "category": {
+        "ar": "الضمان الاجتماعي والصحة",
+        "fr": "Sécurité Sociale & Santé",
+        "en": "Social Security & Health"
+      },
+      "title": {
+        "ar": "بطاقة الشفاء للضمان الاجتماعي (CNAS)",
+        "fr": "Carte Chifa d'Assurance Sociale (CNAS)",
+        "en": "CNAS Chifa Health Insurance Card"
+      },
+      "summary": {
+        "ar": "طلب استخراج بطاقة الشفاء الإلكترونية للمؤمَّن لهم اجتماعياً (عمال، طلبة، متقاعدون) عبر فضاء الهناء أو مراكز CNAS.",
+        "fr": "Demande de la carte électronique Chifa pour les assurés sociaux (salariés, étudiants, retraités) via El Hanaa ou centre CNAS.",
+        "en": "Apply for the electronic Chifa health card for insured citizens (employees, students, retirees) via El Hanaa or CNAS."
+      },
+      "required_documents": [
+        {
+          "id": "chifa_affiliation",
+          "ar": "شهادة العمل أو شهادة التسجيل الجامعي للطلبة أو قرار التقاعد لإثبات صفة المؤمن له اجتماعياً",
+          "fr": "Attestation de travail, certificat de scolarité universitaire ou notification de retraite justifiant l'affiliation",
+          "en": "Employment certificate, university enrollment proof, or pension notice proving social insurance eligibility"
+        },
+        {
+          "id": "chifa_id",
+          "ar": "نسخة من بطاقة التعريف الوطنية البيومترية (CNIBE) واضحة وتحمل رقم التعريف الوطني",
+          "fr": "Copie lisible de la Carte Nationale d'Identité Biométrique (CNIBE) portant le NIN",
+          "en": "Clear copy of Biometric National ID Card (CNIBE) showing your NIN"
+        },
+        {
+          "id": "chifa_birth",
+          "ar": "شهادة ميلاد رقم 12 (وشهادة عائلية في حال إضافة ذوي الحقوق من الزوج والأبناء)",
+          "fr": "Extrait d'acte de naissance n°12 (et fiche familiale d'état civil pour l'ajout des ayants droit)",
+          "en": "Birth certificate n°12 (plus family civil status sheet if registering spouse/children dependents)"
+        },
+        {
+          "id": "chifa_photo",
+          "ar": "صورة شمسية حديثة بخلفية فاتحة وموحدة (أو رفعها رقمياً عبر فضاء الهناء)",
+          "fr": "Une (01) photo d'identité récente sur fond clair uni (ou téléversée sur l'espace El Hanaa)",
+          "en": "One (01) recent ID photo with a plain light background (or uploaded digitally on El Hanaa)"
+        },
+        {
+          "id": "chifa_blood",
+          "ar": "نسخة من بطاقة فصيلة الدم",
+          "fr": "Copie de la carte de groupage sanguin",
+          "en": "Copy of blood type card"
+        },
+        {
+          "id": "chifa_ccp",
+          "ar": "صك بريدي مشطوب (CCP) أو كشف الهوية البنكية (RIB) لتعويضات الأداءات النقدية",
+          "fr": "Chèque CCP barré ou Relevé d'Identité Bancaire (RIB) pour le virement des prestations",
+          "en": "Voided CCP postal check or bank RIB slip for reimbursement transfers"
+        }
+      ],
+      "steps": [
+        {
+          "ar": "التأكد من تسجيل رقم الانتساب للضمان الاجتماعي لدى المستخدم أو الجامعة والحصول على رقم الضمان الاجتماعي.",
+          "fr": "Vérifier votre immatriculation auprès de l'employeur ou de l'université et récupérer votre numéro de sécurité sociale.",
+          "en": "Confirm your social security registration through your employer or university and obtain your CNAS number."
+        },
+        {
+          "ar": "إنشاء حساب في فضاء الهناء (El Hanaa) التابع للصندوق الوطني للتأمينات الاجتماعية وتقديم طلب بطاقة الشفاء عن بعد، أو إيداع الملف بمركز الدفع CNAS.",
+          "fr": "Créer un compte sur le portail El Hanaa pour demander la carte Chifa en ligne, ou déposer le dossier au centre de paiement CNAS.",
+          "en": "Create an account on the CNAS El Hanaa portal to request your Chifa card online, or submit the dossier at your local CNAS office."
+        },
+        {
+          "ar": "متابعة حالة إنجاز البطاقة عبر فضاء الهناء حتى استلام إشعار الجاهزية.",
+          "fr": "Suivre l'état de fabrication de la carte depuis votre espace El Hanaa jusqu'à la notification de disponibilité.",
+          "en": "Track card production status in your El Hanaa account until notified it is ready."
+        },
+        {
+          "ar": "التقدم إلى مركز الدفع التابع لـ CNAS لاستلام بطاقة الشفاء مفعّلة وجاهزة للاستعمال لدى الصيدليات المتعاقدة.",
+          "fr": "Se présenter à votre agence CNAS pour retirer la carte Chifa activée et utilisable auprès des officines conventionnées.",
+          "en": "Pick up your activated Chifa card at your CNAS agency for immediate use at partner pharmacies and clinics."
+        }
+      ],
+      "estimated_fees_dzd": 0,
+      "fees_note": {
+        "ar": "مجانية (0 دج) عند الإصدار الأول • 400 دج رسوم إعادة الإصدار في حالة الضياع أو الإتلاف",
+        "fr": "Gratuite (0 DA) en première délivrance • 400 DA de frais de duplicata en cas de perte ou détérioration",
+        "en": "Free (0 DZD) for initial issuance • 400 DZD duplicate fee in case of loss or damage"
+      },
+      "processing_time": {
+        "ar": "من 7 إلى 15 يوماً",
+        "fr": "7 à 15 jours",
+        "en": "7 to 15 days"
+      },
+      "official_source_name": {
+        "ar": "الصندوق الوطني للتأمينات الاجتماعية للعمال الأجراء (CNAS - فضاء الهناء)",
+        "fr": "Caisse Nationale des Assurances Sociales des Travailleurs Salariés (CNAS - El Hanaa)",
+        "en": "National Social Insurance Fund for Salaried Workers (CNAS - El Hanaa)"
+      },
+      "official_source_url": "https://elhanaa.cnas.dz",
+      "keywords": ["cnas", "chifa", "carte chifa", "el hanaa", "securite sociale", "بطاقة الشفاء", "شفاء", "ضمان اجتماعي", "الهناء", "كناس"]
+    }
+  ]
+}
