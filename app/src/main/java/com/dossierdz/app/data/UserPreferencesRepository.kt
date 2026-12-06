@@ -20,11 +20,15 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
 
 data class UserPreferencesState(
     val language: AppLanguage = AppLanguage.AR,
-    val isDarkMode: Boolean = true,
+    val isDarkMode: Boolean = false,
+    val notificationsEnabled: Boolean = true,
     val favoriteDossierIds: Set<String> = emptySet(),
+    val favoriteWilayaCodes: Set<String> = emptySet(),
     val checkedDocumentKeys: Set<String> = emptySet()
 ) {
     fun isFavorite(dossierId: String): Boolean = dossierId in favoriteDossierIds
+
+    fun isWilayaFavorite(code: String): Boolean = code in favoriteWilayaCodes
 
     fun isDocumentChecked(dossierId: String, docId: String): Boolean =
         checklistKey(dossierId, docId) in checkedDocumentKeys
@@ -41,8 +45,10 @@ class UserPreferencesRepository(private val context: Context) {
 
     private object Keys {
         val LANGUAGE = stringPreferencesKey("app_language")
-        val DARK_MODE = booleanPreferencesKey("dark_mode")
+        val DARK_MODE = booleanPreferencesKey("dark_mode_v2")
+        val NOTIFICATIONS = booleanPreferencesKey("notifications_enabled")
         val FAVORITES = stringSetPreferencesKey("favorite_dossier_ids")
+        val FAVORITE_WILAYAS = stringSetPreferencesKey("favorite_wilaya_codes")
         val CHECKED_DOCUMENTS = stringSetPreferencesKey("checked_document_keys")
     }
 
@@ -57,8 +63,10 @@ class UserPreferencesRepository(private val context: Context) {
         .map { prefs ->
             UserPreferencesState(
                 language = AppLanguage.fromCode(prefs[Keys.LANGUAGE] ?: AppLanguage.AR.code),
-                isDarkMode = prefs[Keys.DARK_MODE] ?: true,
+                isDarkMode = prefs[Keys.DARK_MODE] ?: false,
+                notificationsEnabled = prefs[Keys.NOTIFICATIONS] ?: true,
                 favoriteDossierIds = prefs[Keys.FAVORITES] ?: emptySet(),
+                favoriteWilayaCodes = prefs[Keys.FAVORITE_WILAYAS] ?: emptySet(),
                 checkedDocumentKeys = prefs[Keys.CHECKED_DOCUMENTS] ?: emptySet()
             )
         }
@@ -75,6 +83,12 @@ class UserPreferencesRepository(private val context: Context) {
         }
     }
 
+    suspend fun setNotificationsEnabled(enabled: Boolean) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.NOTIFICATIONS] = enabled
+        }
+    }
+
     suspend fun toggleFavorite(dossierId: String) {
         context.dataStore.edit { prefs ->
             val current = prefs[Keys.FAVORITES] ?: emptySet()
@@ -82,6 +96,17 @@ class UserPreferencesRepository(private val context: Context) {
                 current - dossierId
             } else {
                 current + dossierId
+            }
+        }
+    }
+
+    suspend fun toggleWilayaFavorite(code: String) {
+        context.dataStore.edit { prefs ->
+            val current = prefs[Keys.FAVORITE_WILAYAS] ?: emptySet()
+            prefs[Keys.FAVORITE_WILAYAS] = if (code in current) {
+                current - code
+            } else {
+                current + code
             }
         }
     }

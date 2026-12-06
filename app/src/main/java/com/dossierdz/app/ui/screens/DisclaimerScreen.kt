@@ -1,6 +1,7 @@
 package com.dossierdz.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -11,46 +12,45 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Gavel
 import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.dossierdz.app.R
 import com.dossierdz.app.data.OfficialPortal
+import com.dossierdz.app.ui.components.DzGreenHeaderBar
 import com.dossierdz.app.ui.components.openExternalUrl
 import com.dossierdz.app.ui.localization.AppStrings
 import com.dossierdz.app.ui.localization.LocalAppLanguage
 import com.dossierdz.app.ui.localization.LocalAppStrings
+import com.dossierdz.app.ui.theme.DzForestGreen
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DisclaimerScreen(
     portals: List<OfficialPortal>,
@@ -61,28 +61,12 @@ fun DisclaimerScreen(
     val context = LocalContext.current
 
     Scaffold(
-        contentWindowInsets = WindowInsets.safeDrawing,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = strings.disclaimerScreenTitle,
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = strings.backButton
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    titleContentColor = MaterialTheme.colorScheme.onSurface
-                )
+            DzGreenHeaderBar(
+                title = strings.disclaimerScreenTitle,
+                onBack = onBack
             )
         }
     ) { innerPadding ->
@@ -90,39 +74,53 @@ fun DisclaimerScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .consumeWindowInsets(innerPadding),
+                .consumeWindowInsets(innerPadding)
+                .navigationBarsPadding(),
             contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            item(key = "badge") {
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary)
+            item(key = "logo_badge") {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Row(
+                    Image(
+                        painter = painterResource(id = R.drawable.dossier_dz_logo),
+                        contentDescription = strings.appName,
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            .size(88.dp)
+                            .clip(RoundedCornerShape(20.dp))
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer,
+                        border = BorderStroke(1.dp, DzForestGreen)
                     ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Gavel,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.secondary
-                        )
-                        Text(
-                            text = strings.disclaimerIndependentBadge,
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
-                            fontWeight = FontWeight.Bold
-                        )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Gavel,
+                                contentDescription = null,
+                                tint = DzForestGreen
+                            )
+                            Text(
+                                text = strings.disclaimerIndependentBadge,
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                     }
                 }
             }
 
-            // Arabic Statement (Forced RTL for proper Arabic rendering regardless of active locale)
+            // Explicit trilingual statements (Arabic, French, English)
             item(key = "disclaimer_ar") {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                     TrilingualDisclaimerCard(
@@ -132,7 +130,6 @@ fun DisclaimerScreen(
                 }
             }
 
-            // French Statement (Forced LTR)
             item(key = "disclaimer_fr") {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     TrilingualDisclaimerCard(
@@ -142,7 +139,6 @@ fun DisclaimerScreen(
                 }
             }
 
-            // English Statement (Forced LTR)
             item(key = "disclaimer_en") {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     TrilingualDisclaimerCard(
@@ -161,20 +157,18 @@ fun DisclaimerScreen(
                     Icon(
                         imageVector = Icons.Outlined.Verified,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary
+                        tint = DzForestGreen
                     )
                     Text(
                         text = strings.verifiedSourcesHeading,
                         style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onBackground
+                        color = MaterialTheme.colorScheme.onBackground,
+                        fontWeight = FontWeight.Bold
                     )
                 }
             }
 
-            items(
-                items = portals,
-                key = { it.id }
-            ) { portal ->
+            items(items = portals, key = { it.id }) { portal ->
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp),
@@ -191,13 +185,14 @@ fun DisclaimerScreen(
                         Text(
                             text = portal.title.get(language),
                             style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Bold
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = portal.url,
                             style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary
+                            color = DzForestGreen
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         OutlinedButton(
@@ -209,7 +204,7 @@ fun DisclaimerScreen(
                                 )
                             },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(10.dp)
+                            shape = RoundedCornerShape(50)
                         ) {
                             Text(text = strings.openInBrowser)
                             Spacer(modifier = Modifier.width(6.dp))
@@ -247,7 +242,7 @@ private fun TrilingualDisclaimerCard(
             Text(
                 text = languageLabel,
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
+                color = DzForestGreen,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(8.dp))

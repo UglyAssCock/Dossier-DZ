@@ -1,36 +1,31 @@
 package com.dossierdz.app.ui
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.StarOutline
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -45,208 +40,233 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.dossierdz.app.ui.components.LanguageSwitcherChip
 import com.dossierdz.app.ui.localization.LocalAppStrings
+import com.dossierdz.app.ui.screens.CategoriesScreen
 import com.dossierdz.app.ui.screens.DisclaimerScreen
 import com.dossierdz.app.ui.screens.DossierDetailScreen
 import com.dossierdz.app.ui.screens.FavoritesScreen
 import com.dossierdz.app.ui.screens.HomeScreen
 import com.dossierdz.app.ui.screens.PortalsScreen
+import com.dossierdz.app.ui.screens.SearchScreen
 import com.dossierdz.app.ui.screens.SettingsScreen
+import com.dossierdz.app.ui.screens.WilayasScreen
 import com.dossierdz.app.ui.theme.DossierDzTheme
+import com.dossierdz.app.ui.theme.DzForestGreen
 
 private object Routes {
     const val HOME = "home"
+    const val CATEGORIES = "categories"
+    const val SEARCH = "search"
     const val FAVORITES = "favorites"
+    const val PROFILE = "profile"
     const val PORTALS = "portals"
-    const val SETTINGS = "settings"
+    const val WILAYAS = "wilayas"
     const val DISCLAIMER = "disclaimer"
     const val DETAIL = "detail/{dossierId}"
 
     fun detail(dossierId: String): String = "detail/$dossierId"
 }
 
-private data class TopLevelTab(
+private data class BottomNavTab(
     val route: String,
     val labelSelector: @Composable () -> String,
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DossierDzRoot(
     viewModel: DossierViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val navController = rememberNavController()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = navBackStackEntry?.destination
+    val currentRoute = currentDestination?.route
+
+    // Home screen has a light sky hero banner in light mode; all other routes have a deep green header bar
+    val useLightWhiteStatusIcons = currentRoute != Routes.HOME || uiState.preferences.isDarkMode
 
     DossierDzTheme(
         darkTheme = uiState.preferences.isDarkMode,
-        language = uiState.preferences.language
+        language = uiState.preferences.language,
+        useLightStatusIcons = useLightWhiteStatusIcons
     ) {
-        val navController = rememberNavController()
-        val navBackStackEntry by navController.currentBackStackEntryAsState()
-        val currentDestination = navBackStackEntry?.destination
-        val strings = LocalAppStrings.current
-
         val tabs = listOf(
-            TopLevelTab(
+            BottomNavTab(
                 route = Routes.HOME,
-                labelSelector = { LocalAppStrings.current.navDossiers },
-                selectedIcon = Icons.Filled.Folder,
-                unselectedIcon = Icons.Outlined.Folder
+                labelSelector = { LocalAppStrings.current.navHome },
+                selectedIcon = Icons.Filled.Home,
+                unselectedIcon = Icons.Outlined.Home
             ),
-            TopLevelTab(
+            BottomNavTab(
+                route = Routes.CATEGORIES,
+                labelSelector = { LocalAppStrings.current.navCategories },
+                selectedIcon = Icons.Filled.GridView,
+                unselectedIcon = Icons.Outlined.GridView
+            ),
+            BottomNavTab(
+                route = Routes.SEARCH,
+                labelSelector = { LocalAppStrings.current.navSearch },
+                selectedIcon = Icons.Filled.Search,
+                unselectedIcon = Icons.Outlined.Search
+            ),
+            BottomNavTab(
                 route = Routes.FAVORITES,
                 labelSelector = { LocalAppStrings.current.navFavorites },
-                selectedIcon = Icons.Filled.Star,
-                unselectedIcon = Icons.Outlined.StarOutline
+                selectedIcon = Icons.Filled.Favorite,
+                unselectedIcon = Icons.Outlined.FavoriteBorder
             ),
-            TopLevelTab(
-                route = Routes.PORTALS,
-                labelSelector = { LocalAppStrings.current.navPortals },
-                selectedIcon = Icons.Filled.Language,
-                unselectedIcon = Icons.Outlined.Language
-            ),
-            TopLevelTab(
-                route = Routes.SETTINGS,
-                labelSelector = { LocalAppStrings.current.navSettings },
-                selectedIcon = Icons.Filled.Settings,
-                unselectedIcon = Icons.Outlined.Settings
+            BottomNavTab(
+                route = Routes.PROFILE,
+                labelSelector = { LocalAppStrings.current.navProfile },
+                selectedIcon = Icons.Filled.Person,
+                unselectedIcon = Icons.Outlined.Person
             )
         )
+
+        fun navigateToTab(route: String) {
+            navController.navigate(route) {
+                popUpTo(navController.graph.findStartDestination().id) {
+                    saveState = true
+                }
+                launchSingleTop = true
+                restoreState = true
+            }
+        }
 
         NavHost(
             navController = navController,
             startDestination = Routes.HOME,
             modifier = Modifier.fillMaxSize()
         ) {
+            // Tab 1: الرئيسية (Home)
             composable(Routes.HOME) {
-                MainTabScaffold(
-                    title = strings.appName,
-                    subtitle = strings.appTagline,
+                FiveTabScaffold(
                     tabs = tabs,
-                    currentDestinationHierarchy = { route ->
+                    isSelected = { route ->
                         currentDestination?.hierarchy?.any { it.route == route } == true
                     },
-                    onSelectTab = { route ->
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    currentLanguage = uiState.preferences.language,
-                    onLanguageSelected = viewModel::setLanguage,
-                    onOpenDisclaimer = { navController.navigate(Routes.DISCLAIMER) }
+                    onSelectTab = ::navigateToTab
                 ) { contentModifier ->
                     HomeScreen(
+                        dossiers = uiState.allDossiers,
+                        preferences = uiState.preferences,
+                        onOpenSearch = {
+                            viewModel.selectCategoryFilter(null)
+                            navigateToTab(Routes.SEARCH)
+                        },
+                        onDossierClick = { id -> navController.navigate(Routes.detail(id)) },
+                        onOpenPortals = { navController.navigate(Routes.PORTALS) },
+                        onOpenWilayas = { navController.navigate(Routes.WILAYAS) },
+                        onOpenDisclaimer = { navController.navigate(Routes.DISCLAIMER) },
+                        onSelectLanguage = viewModel::setLanguage,
+                        modifier = contentModifier
+                    )
+                }
+            }
+
+            // Tab 2: الأقسام (Categories 3x4 Grid)
+            composable(Routes.CATEGORIES) {
+                FiveTabScaffold(
+                    tabs = tabs,
+                    isSelected = { route ->
+                        currentDestination?.hierarchy?.any { it.route == route } == true
+                    },
+                    onSelectTab = ::navigateToTab
+                ) { contentModifier ->
+                    CategoriesScreen(
+                        categories = uiState.categories,
+                        onSelectCategory = { category ->
+                            if (category.opensPortals) {
+                                navController.navigate(Routes.PORTALS)
+                            } else {
+                                viewModel.clearSearch()
+                                viewModel.selectCategoryFilter(category.id)
+                                navigateToTab(Routes.SEARCH)
+                            }
+                        },
+                        onOpenSearch = {
+                            viewModel.selectCategoryFilter(null)
+                            navigateToTab(Routes.SEARCH)
+                        },
+                        onOpenDisclaimer = { navController.navigate(Routes.DISCLAIMER) },
+                        modifier = contentModifier
+                    )
+                }
+            }
+
+            // Tab 3: بحث / نتائج البحث (Search & Results)
+            composable(Routes.SEARCH) {
+                FiveTabScaffold(
+                    tabs = tabs,
+                    isSelected = { route ->
+                        currentDestination?.hierarchy?.any { it.route == route } == true
+                    },
+                    onSelectTab = ::navigateToTab
+                ) { contentModifier ->
+                    SearchScreen(
                         dossiers = uiState.filteredDossiers,
+                        categories = uiState.categories,
                         searchQuery = uiState.searchQuery,
+                        selectedCategoryId = uiState.selectedCategoryId,
+                        sortByLowestFees = uiState.sortByLowestFees,
                         preferences = uiState.preferences,
                         onSearchQueryChange = viewModel::onSearchQueryChange,
                         onClearSearch = viewModel::clearSearch,
+                        onSelectCategoryFilter = viewModel::selectCategoryFilter,
+                        onToggleSortOrder = viewModel::toggleSortOrder,
+                        onOpenWilayas = { navController.navigate(Routes.WILAYAS) },
                         onDossierClick = { id -> navController.navigate(Routes.detail(id)) },
-                        onToggleFavorite = viewModel::toggleFavorite,
-                        onOpenDisclaimer = { navController.navigate(Routes.DISCLAIMER) },
                         modifier = contentModifier
                     )
                 }
             }
 
+            // Tab 4: المفضلة (Favorites)
             composable(Routes.FAVORITES) {
-                MainTabScaffold(
-                    title = strings.navFavorites,
-                    subtitle = strings.appName,
+                FiveTabScaffold(
                     tabs = tabs,
-                    currentDestinationHierarchy = { route ->
+                    isSelected = { route ->
                         currentDestination?.hierarchy?.any { it.route == route } == true
                     },
-                    onSelectTab = { route ->
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    currentLanguage = uiState.preferences.language,
-                    onLanguageSelected = viewModel::setLanguage,
-                    onOpenDisclaimer = { navController.navigate(Routes.DISCLAIMER) }
+                    onSelectTab = ::navigateToTab
                 ) { contentModifier ->
                     FavoritesScreen(
                         favoriteDossiers = uiState.favoriteDossiers,
+                        favoriteWilayas = uiState.favoriteWilayas,
                         preferences = uiState.preferences,
                         onDossierClick = { id -> navController.navigate(Routes.detail(id)) },
                         onToggleFavorite = viewModel::toggleFavorite,
+                        onToggleWilayaFavorite = viewModel::toggleWilayaFavorite,
                         modifier = contentModifier
                     )
                 }
             }
 
-            composable(Routes.PORTALS) {
-                MainTabScaffold(
-                    title = strings.navPortals,
-                    subtitle = strings.appName,
+            // Tab 5: الملف الشخصي (Profile & Settings)
+            composable(Routes.PROFILE) {
+                FiveTabScaffold(
                     tabs = tabs,
-                    currentDestinationHierarchy = { route ->
+                    isSelected = { route ->
                         currentDestination?.hierarchy?.any { it.route == route } == true
                     },
-                    onSelectTab = { route ->
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    currentLanguage = uiState.preferences.language,
-                    onLanguageSelected = viewModel::setLanguage,
-                    onOpenDisclaimer = { navController.navigate(Routes.DISCLAIMER) }
-                ) { contentModifier ->
-                    PortalsScreen(
-                        portals = uiState.officialPortals,
-                        onOpenDisclaimer = { navController.navigate(Routes.DISCLAIMER) },
-                        modifier = contentModifier
-                    )
-                }
-            }
-
-            composable(Routes.SETTINGS) {
-                MainTabScaffold(
-                    title = strings.settingsTitle,
-                    subtitle = strings.appName,
-                    tabs = tabs,
-                    currentDestinationHierarchy = { route ->
-                        currentDestination?.hierarchy?.any { it.route == route } == true
-                    },
-                    onSelectTab = { route ->
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    currentLanguage = uiState.preferences.language,
-                    onLanguageSelected = viewModel::setLanguage,
-                    onOpenDisclaimer = { navController.navigate(Routes.DISCLAIMER) }
+                    onSelectTab = ::navigateToTab
                 ) { contentModifier ->
                     SettingsScreen(
                         preferences = uiState.preferences,
                         onSelectLanguage = viewModel::setLanguage,
                         onToggleDarkMode = viewModel::setDarkMode,
+                        onToggleNotifications = viewModel::setNotificationsEnabled,
+                        onOpenPortals = { navController.navigate(Routes.PORTALS) },
+                        onOpenFavorites = { navigateToTab(Routes.FAVORITES) },
                         onOpenDisclaimer = { navController.navigate(Routes.DISCLAIMER) },
                         modifier = contentModifier
                     )
                 }
             }
 
+            // Full-screen Route: تفاصيل الوثيقة (Dossier Detail)
             composable(
                 route = Routes.DETAIL,
                 arguments = listOf(navArgument("dossierId") { type = NavType.StringType })
@@ -267,6 +287,26 @@ fun DossierDzRoot(
                 }
             }
 
+            // Full-screen Route: الخدمات الإلكترونية الحكومية (Official Portals)
+            composable(Routes.PORTALS) {
+                PortalsScreen(
+                    portals = uiState.officialPortals,
+                    onBack = { navController.popBackStack() },
+                    onOpenDisclaimer = { navController.navigate(Routes.DISCLAIMER) }
+                )
+            }
+
+            // Full-screen Route: دليل الولايات (58 Wilayas Directory)
+            composable(Routes.WILAYAS) {
+                WilayasScreen(
+                    wilayas = uiState.wilayas,
+                    preferences = uiState.preferences,
+                    onToggleWilayaFavorite = viewModel::toggleWilayaFavorite,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+
+            // Full-screen Route: حول التطبيق وإخلاء المسؤولية (Disclaimer & Sources)
             composable(Routes.DISCLAIMER) {
                 DisclaimerScreen(
                     portals = uiState.officialPortals,
@@ -277,70 +317,25 @@ fun DossierDzRoot(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun MainTabScaffold(
-    title: String,
-    subtitle: String,
-    tabs: List<TopLevelTab>,
-    currentDestinationHierarchy: (String) -> Boolean,
+private fun FiveTabScaffold(
+    tabs: List<BottomNavTab>,
+    isSelected: (String) -> Boolean,
     onSelectTab: (String) -> Unit,
-    currentLanguage: com.dossierdz.app.data.AppLanguage,
-    onLanguageSelected: (com.dossierdz.app.data.AppLanguage) -> Unit,
-    onOpenDisclaimer: () -> Unit,
     content: @Composable (Modifier) -> Unit
 ) {
-    val strings = LocalAppStrings.current
-
+    // Each screen's top header handles statusBarsPadding() so its green/scenic header draws edge-to-edge,
+    // while NavigationBar natively handles navigationBarsPadding() at the bottom.
     Scaffold(
-        contentWindowInsets = WindowInsets.safeDrawing,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         containerColor = MaterialTheme.colorScheme.background,
-        topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text(
-                            text = title,
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            text = subtitle,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                },
-                actions = {
-                    IconButton(onClick = onOpenDisclaimer) {
-                        Icon(
-                            imageVector = Icons.Outlined.Info,
-                            contentDescription = strings.disclaimerScreenTitle,
-                            tint = MaterialTheme.colorScheme.secondary
-                        )
-                    }
-                    LanguageSwitcherChip(
-                        currentLanguage = currentLanguage,
-                        onLanguageSelected = onLanguageSelected
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    titleContentColor = MaterialTheme.colorScheme.onSurface
-                )
-            )
-        },
         bottomBar = {
             NavigationBar(
-                containerColor = MaterialTheme.colorScheme.surface
+                containerColor = MaterialTheme.colorScheme.surface,
+                tonalElevation = 6.dp
             ) {
                 tabs.forEach { tab ->
-                    val selected = currentDestinationHierarchy(tab.route)
+                    val selected = isSelected(tab.route)
                     val label = tab.labelSelector()
                     NavigationBarItem(
                         selected = selected,
@@ -354,10 +349,18 @@ private fun MainTabScaffold(
                         label = {
                             Text(
                                 text = label,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
-                        }
+                        },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = DzForestGreen,
+                            selectedTextColor = DzForestGreen,
+                            indicatorColor = DzForestGreen.copy(alpha = 0.14f),
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     )
                 }
             }

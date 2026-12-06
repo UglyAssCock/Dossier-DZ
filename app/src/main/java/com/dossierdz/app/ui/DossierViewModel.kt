@@ -3,12 +3,15 @@ package com.dossierdz.app.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.dossierdz.app.data.AlgerianDirectoryData
 import com.dossierdz.app.data.AppLanguage
+import com.dossierdz.app.data.CategoryTile
 import com.dossierdz.app.data.Dossier
 import com.dossierdz.app.data.DossierRepository
 import com.dossierdz.app.data.OfficialPortal
 import com.dossierdz.app.data.UserPreferencesRepository
 import com.dossierdz.app.data.UserPreferencesState
+import com.dossierdz.app.data.Wilaya
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -21,8 +24,13 @@ data class DossierUiState(
     val allDossiers: List<Dossier> = emptyList(),
     val filteredDossiers: List<Dossier> = emptyList(),
     val favoriteDossiers: List<Dossier> = emptyList(),
+    val favoriteWilayas: List<Wilaya> = emptyList(),
+    val categories: List<CategoryTile> = AlgerianDirectoryData.categories,
+    val wilayas: List<Wilaya> = AlgerianDirectoryData.wilayas,
     val officialPortals: List<OfficialPortal> = emptyList(),
     val searchQuery: String = "",
+    val selectedCategoryId: String? = null,
+    val sortByLowestFees: Boolean = false,
     val preferences: UserPreferencesState = UserPreferencesState(),
     val isLoaded: Boolean = false
 ) {
@@ -30,13 +38,19 @@ data class DossierUiState(
         allDossiers.firstOrNull { it.id == dossierId }
 }
 
+private data class SearchFilterState(
+    val query: String = "",
+    val categoryId: String? = null,
+    val sortByFees: Boolean = false
+)
+
 class DossierViewModel(application: Application) : AndroidViewModel(application) {
 
     private val dossierRepository = DossierRepository(application.applicationContext)
     private val preferencesRepository = UserPreferencesRepository(application.applicationContext)
 
     private val allDossiersFlow = MutableStateFlow<List<Dossier>>(emptyList())
-    private val searchQueryFlow = MutableStateFlow("")
+    private val filterFlow = MutableStateFlow(SearchFilterState())
     private val officialPortals = dossierRepository.getOfficialPortals()
 
     init {
@@ -49,22 +63,42 @@ class DossierViewModel(application: Application) : AndroidViewModel(application)
 
     val uiState: StateFlow<DossierUiState> = combine(
         allDossiersFlow,
-        searchQueryFlow,
+        filterFlow,
         preferencesRepository.preferencesFlow
-    ) { dossiers, query, prefs ->
-        val filtered = if (query.isBlank()) {
+    ) { dossiers, filter, prefs ->
+        val selectedCategory = AlgerianDirectoryData.categories
+            .firstOrNull { it.id == filter.categoryId }
+
+        val byCategory = if (selectedCategory == null || selectedCategory.matchingDossierIds.isEmpty()) {
             dossiers
         } else {
-            dossiers.filter { dossier -> DossierRepository.matchesQuery(dossier, query) }
+            dossiers.filter { it.id in selectedCategory.matchingDossierIds }
         }
+
+        val byQuery = if (filter.query.isBlank()) {
+            byCategory
+        } else {
+            byCategory.filter { dossier -> DossierRepository.matchesQuery(dossier, filter.query) }
+        }
+
+        val sorted = if (filter.sortByFees) {
+            byQuery.sortedBy { it.estimatedFeesDzd }
+        } else {
+            byQuery
+        }
+
         val favorites = dossiers.filter { it.id in prefs.favoriteDossierIds }
+        val favWilayas = AlgerianDirectoryData.wilayas.filter { it.code in prefs.favoriteWilayaCodes }
 
         DossierUiState(
             allDossiers = dossiers,
-            filteredDossiers = filtered,
+            filteredDossiers = sorted,
             favoriteDossiers = favorites,
+            favoriteWilayas = favWilayas,
             officialPortals = officialPortals,
-            searchQuery = query,
+            searchQuery = filter.query,
+            selectedCategoryId = filter.categoryId,
+            sortByLowestFees = filter.sortByFees,
             preferences = prefs,
             isLoaded = dossiers.isNotEmpty()
         )
@@ -75,11 +109,19 @@ class DossierViewModel(application: Application) : AndroidViewModel(application)
     )
 
     fun onSearchQueryChange(newQuery: String) {
-        searchQueryFlow.value = newQuery
+        filterFlow.value = filterFlow.value.copy(query = newQuery)
     }
 
     fun clearSearch() {
-        searchQueryFlow.value = ""
+        filterFlow.value = filterFlow.value.copy(query = "")
+    }
+
+    fun selectCategoryFilter(categoryId: String?) {
+        filterFlow.value = filterFlow.value.copy(categoryId = categoryId)
+    }
+
+    fun toggleSortOrder() {
+        filterFlow.value = filterFlow.value.copy(sortByFees = !filterFlow.value.sortByFees)
     }
 
     fun setLanguage(language: AppLanguage) {
@@ -94,9 +136,21 @@ class DossierViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
+    fun setNotificationsEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            preferencesRepository.setNotificationsEnabled(enabled)
+        }
+    }
+
     fun toggleFavorite(dossierId: String) {
         viewModelScope.launch {
             preferencesRepository.toggleFavorite(dossierId)
+        }
+    }
+
+    fun toggleWilayaFavorite(code: String) {
+        viewModelScope.launch {
+            preferencesRepository.toggleWilayaFavorite(code)
         }
     }
 

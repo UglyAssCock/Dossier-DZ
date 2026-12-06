@@ -16,35 +16,16 @@ import com.dossierdz.app.ui.localization.AppStrings
 import com.dossierdz.app.ui.localization.LocalAppLanguage
 import com.dossierdz.app.ui.localization.LocalAppStrings
 
-private val DarkColorScheme = darkColorScheme(
-    primary = EmeraldPrimaryDark,
-    onPrimary = OnEmeraldPrimaryDark,
-    primaryContainer = EmeraldContainerDark,
-    onPrimaryContainer = OnEmeraldContainerDark,
-    secondary = AmberSecondaryDark,
-    onSecondary = OnAmberSecondaryDark,
-    secondaryContainer = AmberContainerDark,
-    onSecondaryContainer = OnAmberContainerDark,
-    background = DarkBackground,
-    onBackground = DarkOnBackground,
-    surface = DarkSurface,
-    onSurface = DarkOnSurface,
-    surfaceVariant = DarkSurfaceElevated,
-    onSurfaceVariant = DarkOnSurfaceVariant,
-    surfaceContainer = DarkSurfaceContainer,
-    surfaceContainerHigh = DarkSurfaceElevated,
-    outline = DarkOutline
-)
-
 private val LightColorScheme = lightColorScheme(
-    primary = EmeraldPrimaryLight,
-    onPrimary = OnEmeraldPrimaryLight,
-    primaryContainer = EmeraldContainerLight,
-    onPrimaryContainer = OnEmeraldContainerLight,
-    secondary = AmberSecondaryLight,
-    onSecondary = OnAmberSecondaryLight,
-    secondaryContainer = AmberContainerLight,
-    onSecondaryContainer = OnAmberContainerLight,
+    primary = LightPrimary,
+    onPrimary = OnLightPrimary,
+    primaryContainer = LightPrimaryContainer,
+    onPrimaryContainer = OnLightPrimaryContainer,
+    secondary = LightSecondary,
+    onSecondary = OnLightSecondary,
+    secondaryContainer = LightSecondaryContainer,
+    onSecondaryContainer = OnLightSecondaryContainer,
+    error = DzCrimsonRed,
     background = LightBackground,
     onBackground = LightOnBackground,
     surface = LightSurface,
@@ -56,10 +37,32 @@ private val LightColorScheme = lightColorScheme(
     outline = LightOutline
 )
 
+private val DarkColorScheme = darkColorScheme(
+    primary = DarkPrimary,
+    onPrimary = OnDarkPrimary,
+    primaryContainer = DarkPrimaryContainer,
+    onPrimaryContainer = OnDarkPrimaryContainer,
+    secondary = DarkSecondary,
+    onSecondary = OnDarkSecondary,
+    secondaryContainer = DarkSecondaryContainer,
+    onSecondaryContainer = OnDarkSecondaryContainer,
+    error = DzCrimsonRed,
+    background = DarkBackground,
+    onBackground = DarkOnBackground,
+    surface = DarkSurface,
+    onSurface = DarkOnSurface,
+    surfaceVariant = DarkSurfaceElevated,
+    onSurfaceVariant = DarkOnSurfaceVariant,
+    surfaceContainer = DarkSurfaceContainer,
+    surfaceContainerHigh = DarkSurfaceElevated,
+    outline = DarkOutline
+)
+
 @Composable
 fun DossierDzTheme(
-    darkTheme: Boolean = true,
+    darkTheme: Boolean = false,
     language: AppLanguage = AppLanguage.AR,
+    useLightStatusIcons: Boolean = true,
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
@@ -71,7 +74,8 @@ fun DossierDzTheme(
         SideEffect {
             val activity = view.context as? Activity ?: return@SideEffect
             val insetsController = WindowCompat.getInsetsController(activity.window, view)
-            insetsController.isAppearanceLightStatusBars = !darkTheme
+            // Deep green headers use white status bar icons; bottom nav uses dark icons on light surface
+            insetsController.isAppearanceLightStatusBars = !useLightStatusIcons && !darkTheme
             insetsController.isAppearanceLightNavigationBars = !darkTheme
         }
     }
