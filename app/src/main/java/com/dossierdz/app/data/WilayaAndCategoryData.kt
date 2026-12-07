@@ -12,14 +12,18 @@ enum class ArtworkKind {
     FAMILY,
     HEART_HEALTH,
     MINISTRY_BUILDING,
-    DIGITAL_GLOBE
+    DIGITAL_GLOBE,
+    MILITARY_SHIELD,
+    STORE_BUSINESS,
+    AGRICULTURE_LEAF,
+    AIRPLANE_TRAVEL,
+    LETTER_TEMPLATE
 }
 
 data class CategoryTile(
     val id: String,
     val title: LocalizedText,
     val artwork: ArtworkKind,
-    val matchingDossierIds: Set<String>,
     val opensPortals: Boolean = false
 )
 
@@ -36,98 +40,125 @@ data class Wilaya(
 
 object AlgerianDirectoryData {
 
-    fun artworkForDossier(dossierId: String): ArtworkKind = when (dossierId) {
-        "biometric_passport" -> ArtworkKind.PASSPORT
-        "cnibe_national_id" -> ArtworkKind.ID_CARD
-        "driving_license" -> ArtworkKind.CAR
-        "birth_certificate_12s" -> ArtworkKind.FAMILY
-        "marriage_dossier" -> ArtworkKind.FAMILY
-        "criminal_record" -> ArtworkKind.JUSTICE_SCALES
-        "tasdik_legalization" -> ArtworkKind.MINISTRY_BUILDING
-        "residence_certificate" -> ArtworkKind.HOUSE
-        "university_enrollment" -> ArtworkKind.GRADUATION_CAP
-        "cnas_chifa_card" -> ArtworkKind.HEART_HEALTH
-        else -> ArtworkKind.PASSPORT
+    fun artworkForDossier(dossier: Dossier): ArtworkKind {
+        return when {
+            dossier.id.contains("passport") -> ArtworkKind.PASSPORT
+            dossier.id.contains("cnibe") -> ArtworkKind.ID_CARD
+            dossier.categoryId == "cat_01_civil_status" -> ArtworkKind.FAMILY
+            dossier.categoryId == "cat_02_id_passports" -> ArtworkKind.PASSPORT
+            dossier.categoryId == "cat_03_driving_vehicles" -> ArtworkKind.CAR
+            dossier.categoryId == "cat_04_housing_realestate" -> ArtworkKind.HOUSE
+            dossier.categoryId == "cat_05_employment" -> ArtworkKind.BRIEFCASE
+            dossier.categoryId == "cat_06_social_security" -> ArtworkKind.HEART_HEALTH
+            dossier.categoryId == "cat_07_education_university" -> ArtworkKind.GRADUATION_CAP
+            dossier.categoryId == "cat_08_justice_legal" -> ArtworkKind.JUSTICE_SCALES
+            dossier.categoryId == "cat_09_military_service" -> ArtworkKind.MILITARY_SHIELD
+            dossier.categoryId == "cat_10_health_social" -> ArtworkKind.HEART_HEALTH
+            dossier.categoryId == "cat_11_business" -> ArtworkKind.STORE_BUSINESS
+            dossier.categoryId == "cat_12_taxes_banking" -> ArtworkKind.CALCULATOR
+            dossier.categoryId == "cat_13_agriculture_fishing" -> ArtworkKind.AGRICULTURE_LEAF
+            dossier.categoryId == "cat_14_immigration_travel" -> ArtworkKind.AIRPLANE_TRAVEL
+            dossier.categoryId == "cat_15_letters_templates" -> ArtworkKind.LETTER_TEMPLATE
+            else -> ArtworkKind.MINISTRY_BUILDING
+        }
     }
 
-    // Exact 12 categories from the الأقسام (Categories) screen design
+    // Complete 15 Algerian Administrative Categories (3 x 5 Grid)
     val categories: List<CategoryTile> = listOf(
         CategoryTile(
-            id = "civil_status",
-            title = LocalizedText("الأحوال المدنية", "État Civil", "Civil Status"),
-            artwork = ArtworkKind.FAMILY,
-            matchingDossierIds = setOf("birth_certificate_12s", "marriage_dossier", "residence_certificate")
+            id = "cat_01_civil_status",
+            title = LocalizedText("الهوية والحالة المدنية", "Identité & État Civil", "Identity & Civil Status"),
+            artwork = ArtworkKind.FAMILY
         ),
         CategoryTile(
-            id = "identity_cards",
-            title = LocalizedText("بطاقات الهوية", "Pièces d'Identité", "Identity Cards"),
-            artwork = ArtworkKind.ID_CARD,
-            matchingDossierIds = setOf("cnibe_national_id", "biometric_passport")
+            id = "cat_02_id_passports",
+            title = LocalizedText("بطاقة التعريف وجواز السفر", "CNIBE & Passeports", "National Identity & Passports"),
+            artwork = ArtworkKind.ID_CARD
         ),
         CategoryTile(
-            id = "justice",
-            title = LocalizedText("العدالة", "Justice", "Justice"),
-            artwork = ArtworkKind.JUSTICE_SCALES,
-            matchingDossierIds = setOf("criminal_record")
+            id = "cat_03_driving_vehicles",
+            title = LocalizedText("رخص السياقة والمركبات", "Permis & Véhicules", "Driving & Vehicles"),
+            artwork = ArtworkKind.CAR
         ),
         CategoryTile(
-            id = "work_cnas",
-            title = LocalizedText("العمل والضمان الاجتماعي", "Travail & Sécurité Sociale", "Work & Social Security"),
-            artwork = ArtworkKind.BRIEFCASE,
-            matchingDossierIds = setOf("cnas_chifa_card")
+            id = "cat_04_housing_realestate",
+            title = LocalizedText("السكن والعقار", "Logement & Immobilier", "Housing & Real Estate"),
+            artwork = ArtworkKind.HOUSE
         ),
         CategoryTile(
-            id = "housing",
-            title = LocalizedText("السكن", "Logement & Résidence", "Housing & Residence"),
-            artwork = ArtworkKind.HOUSE,
-            matchingDossierIds = setOf("residence_certificate")
+            id = "cat_05_employment",
+            title = LocalizedText("العمل والتوظيف", "Emploi & Recrutement", "Employment & Recruitment"),
+            artwork = ArtworkKind.BRIEFCASE
         ),
         CategoryTile(
-            id = "education",
-            title = LocalizedText("التعليم", "Enseignement", "Education"),
-            artwork = ArtworkKind.GRADUATION_CAP,
-            matchingDossierIds = setOf("university_enrollment")
+            id = "cat_06_social_security",
+            title = LocalizedText("الضمان الاجتماعي والتقاعد", "Sécurité Sociale & Retraite", "Social Security & Retirement"),
+            artwork = ArtworkKind.HEART_HEALTH
         ),
         CategoryTile(
-            id = "vehicles",
-            title = LocalizedText("إدارة المركبات", "Véhicules & Permis", "Vehicles & Driving"),
-            artwork = ArtworkKind.CAR,
-            matchingDossierIds = setOf("driving_license")
+            id = "cat_07_education_university",
+            title = LocalizedText("التعليم والجامعة", "Éducation & Université", "Education & University"),
+            artwork = ArtworkKind.GRADUATION_CAP
         ),
         CategoryTile(
-            id = "finance_tax",
-            title = LocalizedText("المالية والضرائب", "Finances & Timbres", "Finance & Tax Stamps"),
-            artwork = ArtworkKind.CALCULATOR,
-            matchingDossierIds = setOf("biometric_passport", "driving_license", "tasdik_legalization")
+            id = "cat_08_justice_legal",
+            title = LocalizedText("العدالة والوثائق القانونية", "Justice & Actes Juridiques", "Justice & Legal Documents"),
+            artwork = ArtworkKind.JUSTICE_SCALES
         ),
         CategoryTile(
-            id = "family_personal",
-            title = LocalizedText("العائلة والشؤون الشخصية", "Famille & Affaires Personnelles", "Family & Personal"),
-            artwork = ArtworkKind.FAMILY,
-            matchingDossierIds = setOf("marriage_dossier", "birth_certificate_12s")
+            id = "cat_09_military_service",
+            title = LocalizedText("الخدمة الوطنية", "Service National", "National Military Service"),
+            artwork = ArtworkKind.MILITARY_SHIELD
         ),
         CategoryTile(
-            id = "health",
-            title = LocalizedText("الصحة", "Santé & Carte Chifa", "Health & Chifa"),
-            artwork = ArtworkKind.HEART_HEALTH,
-            matchingDossierIds = setOf("cnas_chifa_card", "marriage_dossier", "driving_license")
+            id = "cat_10_health_social",
+            title = LocalizedText("الصحة والمساعدة الاجتماعية", "Santé & Aide Sociale", "Health & Social Assistance"),
+            artwork = ArtworkKind.HEART_HEALTH
         ),
         CategoryTile(
-            id = "other_admin",
-            title = LocalizedText("الخدمات الإدارية الأخرى", "Autres Démarches & Légalisation", "Other Admin & T@SDIK"),
-            artwork = ArtworkKind.MINISTRY_BUILDING,
-            matchingDossierIds = setOf("tasdik_legalization", "residence_certificate")
+            id = "cat_11_business",
+            title = LocalizedText("التجارة وإنشاء المؤسسات", "Commerce & Entreprises", "Business & Entrepreneurship"),
+            artwork = ArtworkKind.STORE_BUSINESS
         ),
         CategoryTile(
-            id = "digital_services",
-            title = LocalizedText("خدمات رقمية", "Services Numériques", "Digital Services"),
-            artwork = ArtworkKind.DIGITAL_GLOBE,
-            matchingDossierIds = emptySet(),
-            opensPortals = true
+            id = "cat_12_taxes_banking",
+            title = LocalizedText("الضرائب والبنوك", "Impôts & Banques", "Taxes & Banking"),
+            artwork = ArtworkKind.CALCULATOR
+        ),
+        CategoryTile(
+            id = "cat_13_agriculture_fishing",
+            title = LocalizedText("الفلاحة والصيد", "Agriculture & Pêche", "Agriculture & Fishing"),
+            artwork = ArtworkKind.AGRICULTURE_LEAF
+        ),
+        CategoryTile(
+            id = "cat_14_immigration_travel",
+            title = LocalizedText("الهجرة والسفر", "Immigration & Voyages", "Immigration & Travel"),
+            artwork = ArtworkKind.AIRPLANE_TRAVEL
+        ),
+        CategoryTile(
+            id = "cat_15_letters_templates",
+            title = LocalizedText("نماذج الطلبات الخطية", "Modèles de Demandes", "Administrative Letters"),
+            artwork = ArtworkKind.LETTER_TEMPLATE
         )
     )
 
-    // All 58 Algerian Wilayas (01 Adrar to 58 El Meniaa)
+    // Featured dossiers displayed directly on the Home screen before "Browse All 304 Procedures"
+    val featuredHomeDossierIds: List<String> = listOf(
+        "biometric_passport",
+        "cnibe_national_id",
+        "birth_certificate_12s",
+        "driving_license",
+        "housing_aadl_3",
+        "unemployment_grant_minha",
+        "cnas_chifa_card",
+        "university_enrollment",
+        "criminal_record",
+        "auto_entrepreneur_card",
+        "edahabia_card_first",
+        "visa_schengen_general"
+    )
+
+    // All 58 Algerian Wilayas
     val wilayas: List<Wilaya> = listOf(
         Wilaya("01", "أدرار", "Adrar"),
         Wilaya("02", "الشلف", "Chlef"),

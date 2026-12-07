@@ -83,8 +83,10 @@ private data class QuickDocItem(
 @Composable
 fun HomeScreen(
     dossiers: List<Dossier>,
+    totalDossiersCount: Int,
     preferences: UserPreferencesState,
     onOpenSearch: () -> Unit,
+    onOpenCategories: () -> Unit,
     onDossierClick: (String) -> Unit,
     onOpenPortals: () -> Unit,
     onOpenWilayas: () -> Unit,
@@ -98,8 +100,8 @@ fun HomeScreen(
     val quickDocs = listOf(
         QuickDocItem("biometric_passport", strings.quickPassport, ArtworkKind.PASSPORT),
         QuickDocItem("cnibe_national_id", strings.quickNationalId, ArtworkKind.ID_CARD),
-        QuickDocItem("residence_certificate", strings.quickHousing, ArtworkKind.HOUSE),
-        QuickDocItem("cnas_chifa_card", strings.quickWork, ArtworkKind.BRIEFCASE)
+        QuickDocItem("housing_aadl_3", strings.quickHousing, ArtworkKind.HOUSE),
+        QuickDocItem("unemployment_grant_minha", strings.quickWork, ArtworkKind.BRIEFCASE)
     )
 
     LazyColumn(
@@ -308,15 +310,36 @@ fun HomeScreen(
             }
         }
 
-        // 5. All 10 Starter Administrative Procedures (Vertical Thumb-Friendly List)
+        // 5. Featured Administrative Procedures + Browse All 304 Button
         item(key = "all_dossiers_heading") {
-            Text(
-                text = "${strings.allDossiersSectionTitle} (${dossiers.size})",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 16.dp)
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "${strings.allDossiersSectionTitle} ($totalDossiersCount)",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+                Surface(
+                    onClick = onOpenCategories,
+                    shape = RoundedCornerShape(50),
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {
+                    Text(
+                        text = "${strings.navCategories} (15)",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = DzForestGreen,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    )
+                }
+            }
         }
 
         items(
@@ -329,6 +352,26 @@ fun HomeScreen(
                 onClick = { onDossierClick(dossier.id) },
                 modifier = Modifier.padding(horizontal = 16.dp)
             )
+        }
+
+        item(key = "browse_all_cta") {
+            Surface(
+                onClick = onOpenSearch,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                shape = RoundedCornerShape(50),
+                color = DzForestGreen
+            ) {
+                Text(
+                    text = "${strings.navSearch} • ${strings.allDossiersSectionTitle} ($totalDossiersCount)",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(vertical = 14.dp, horizontal = 16.dp)
+                )
+            }
         }
     }
 }

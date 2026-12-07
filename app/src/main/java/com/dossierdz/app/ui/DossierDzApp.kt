@@ -150,11 +150,15 @@ fun DossierDzRoot(
                     onSelectTab = ::navigateToTab
                 ) { contentModifier ->
                     HomeScreen(
-                        dossiers = uiState.allDossiers,
+                        dossiers = uiState.featuredHomeDossiers,
+                        totalDossiersCount = uiState.allDossiers.size,
                         preferences = uiState.preferences,
                         onOpenSearch = {
                             viewModel.selectCategoryFilter(null)
                             navigateToTab(Routes.SEARCH)
+                        },
+                        onOpenCategories = {
+                            navigateToTab(Routes.CATEGORIES)
                         },
                         onDossierClick = { id -> navController.navigate(Routes.detail(id)) },
                         onOpenPortals = { navController.navigate(Routes.PORTALS) },
@@ -166,7 +170,7 @@ fun DossierDzRoot(
                 }
             }
 
-            // Tab 2: الأقسام (Categories 3x4 Grid)
+            // Tab 2: الأقسام (Categories 3x5 Grid - 15 Categories)
             composable(Routes.CATEGORIES) {
                 FiveTabScaffold(
                     tabs = tabs,
@@ -177,6 +181,7 @@ fun DossierDzRoot(
                 ) { contentModifier ->
                     CategoriesScreen(
                         categories = uiState.categories,
+                        categoryCounts = uiState.categoryCounts,
                         onSelectCategory = { category ->
                             if (category.opensPortals) {
                                 navController.navigate(Routes.PORTALS)

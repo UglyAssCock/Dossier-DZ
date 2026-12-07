@@ -17,15 +17,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 data class DossierUiState(
     val allDossiers: List<Dossier> = emptyList(),
+    val featuredHomeDossiers: List<Dossier> = emptyList(),
     val filteredDossiers: List<Dossier> = emptyList(),
     val favoriteDossiers: List<Dossier> = emptyList(),
     val favoriteWilayas: List<Wilaya> = emptyList(),
     val categories: List<CategoryTile> = AlgerianDirectoryData.categories,
+    val categoryCounts: Map<String, Int> = emptyMap(),
     val wilayas: List<Wilaya> = AlgerianDirectoryData.wilayas,
     val officialPortals: List<OfficialPortal> = emptyList(),
     val searchQuery: String = "",
@@ -66,13 +69,12 @@ class DossierViewModel(application: Application) : AndroidViewModel(application)
         filterFlow,
         preferencesRepository.preferencesFlow
     ) { dossiers, filter, prefs ->
-        val selectedCategory = AlgerianDirectoryData.categories
-            .firstOrNull { it.id == filter.categoryId }
+        val counts = dossiers.groupingBy { it.categoryId }.eachCount()
 
-        val byCategory = if (selectedCategory == null || selectedCategory.matchingDossierIds.isEmpty()) {
+        val byCategory = if (filter.categoryId.isNullOrBlank()) {
             dossiers
         } else {
-            dossiers.filter { it.id in selectedCategory.matchingDossierIds }
+            dossiers.filter { it.categoryId == filter.categoryId }
         }
 
         val byQuery = if (filter.query.isBlank()) {
@@ -87,14 +89,21 @@ class DossierViewModel(application: Application) : AndroidViewModel(application)
             byQuery
         }
 
+        val dossierById = dossiers.associateBy { it.id }
+        val featured = AlgerianDirectoryData.featuredHomeDossierIds
+            .mapNotNull { dossierById[it] }
+            .ifEmpty { dossiers.take(12) }
+
         val favorites = dossiers.filter { it.id in prefs.favoriteDossierIds }
         val favWilayas = AlgerianDirectoryData.wilayas.filter { it.code in prefs.favoriteWilayaCodes }
 
         DossierUiState(
             allDossiers = dossiers,
+            featuredHomeDossiers = featured,
             filteredDossiers = sorted,
             favoriteDossiers = favorites,
             favoriteWilayas = favWilayas,
+            categoryCounts = counts,
             officialPortals = officialPortals,
             searchQuery = filter.query,
             selectedCategoryId = filter.categoryId,
@@ -102,11 +111,13 @@ class DossierViewModel(application: Application) : AndroidViewModel(application)
             preferences = prefs,
             isLoaded = dossiers.isNotEmpty()
         )
-    }.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = DossierUiState(officialPortals = officialPortals)
-    )
+    }
+        .flowOn(Dispatchers.Default)
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = DossierUiState(officialPortals = officialPortals)
+        )
 
     fun onSearchQueryChange(newQuery: String) {
         filterFlow.value = filterFlow.value.copy(query = newQuery)

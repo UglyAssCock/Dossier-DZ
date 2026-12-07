@@ -294,7 +294,7 @@ fun DossierRowCard(
     val language = LocalAppLanguage.current
     val strings = LocalAppStrings.current
     val totalDocs = dossier.requiredDocuments.size
-    val artwork = AlgerianDirectoryData.artworkForDossier(dossier.id)
+    val artwork = AlgerianDirectoryData.artworkForDossier(dossier)
 
     Card(
         onClick = onClick,

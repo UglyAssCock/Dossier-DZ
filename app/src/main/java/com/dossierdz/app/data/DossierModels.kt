@@ -61,6 +61,8 @@ data class DossierCatalog(
 @Serializable
 data class Dossier(
     val id: String,
+    @SerialName("category_id")
+    val categoryId: String = "",
     val category: LocalizedText,
     val title: LocalizedText,
     val summary: LocalizedText,

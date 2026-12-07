@@ -466,6 +466,117 @@ fun ArtworkIllustration(
                     strokeWidth = w * 0.03f
                 )
             }
+
+            ArtworkKind.MILITARY_SHIELD -> {
+                val shield = Path().apply {
+                    moveTo(w * 0.50f, h * 0.12f)
+                    lineTo(w * 0.84f, h * 0.24f)
+                    lineTo(w * 0.80f, h * 0.56f)
+                    quadraticTo(w * 0.72f, h * 0.78f, w * 0.50f, h * 0.88f)
+                    quadraticTo(w * 0.28f, h * 0.78f, w * 0.20f, h * 0.56f)
+                    lineTo(w * 0.16f, h * 0.24f)
+                    close()
+                }
+                drawPath(path = shield, color = Color(0xFF166534))
+                drawCircle(color = Color(0xFFFACC15), radius = w * 0.14f, center = Offset(w * 0.50f, h * 0.48f))
+            }
+
+            ArtworkKind.STORE_BUSINESS -> {
+                // Shop body
+                drawRoundRect(
+                    color = Color(0xFFFDE68A),
+                    topLeft = Offset(w * 0.16f, h * 0.40f),
+                    size = Size(w * 0.68f, h * 0.46f),
+                    cornerRadius = CornerRadius(w * 0.05f)
+                )
+                // Awning stripes
+                drawRoundRect(
+                    color = Color(0xFFDC2626),
+                    topLeft = Offset(w * 0.12f, h * 0.22f),
+                    size = Size(w * 0.76f, h * 0.20f),
+                    cornerRadius = CornerRadius(w * 0.06f)
+                )
+                // Door & window
+                drawRoundRect(
+                    color = Color(0xFF0284C7),
+                    topLeft = Offset(w * 0.24f, h * 0.54f),
+                    size = Size(w * 0.22f, h * 0.32f),
+                    cornerRadius = CornerRadius(3f)
+                )
+                drawRoundRect(
+                    color = Color(0xFF38BDF8),
+                    topLeft = Offset(w * 0.54f, h * 0.52f),
+                    size = Size(w * 0.20f, h * 0.18f),
+                    cornerRadius = CornerRadius(3f)
+                )
+            }
+
+            ArtworkKind.AGRICULTURE_LEAF -> {
+                val leaf = Path().apply {
+                    moveTo(w * 0.22f, h * 0.80f)
+                    cubicTo(w * 0.18f, h * 0.36f, w * 0.46f, h * 0.14f, w * 0.82f, h * 0.18f)
+                    cubicTo(w * 0.84f, h * 0.54f, w * 0.62f, h * 0.82f, w * 0.22f, h * 0.80f)
+                    close()
+                }
+                drawPath(path = leaf, color = Color(0xFF16A34A))
+                drawLine(
+                    color = Color(0xFFBBF7D0),
+                    start = Offset(w * 0.24f, h * 0.78f),
+                    end = Offset(w * 0.72f, h * 0.28f),
+                    strokeWidth = w * 0.045f,
+                    cap = StrokeCap.Round
+                )
+            }
+
+            ArtworkKind.AIRPLANE_TRAVEL -> {
+                drawCircle(
+                    color = Color(0xFFE0F2FE),
+                    radius = w * 0.38f,
+                    center = Offset(w * 0.50f, h * 0.50f)
+                )
+                val plane = Path().apply {
+                    moveTo(w * 0.78f, h * 0.22f)
+                    lineTo(w * 0.20f, h * 0.46f)
+                    lineTo(w * 0.42f, h * 0.54f)
+                    lineTo(w * 0.52f, h * 0.78f)
+                    close()
+                }
+                drawPath(path = plane, color = Color(0xFF0284C7))
+            }
+
+            ArtworkKind.LETTER_TEMPLATE -> {
+                // Sheet
+                drawRoundRect(
+                    color = Color(0xFFF8FAFC),
+                    topLeft = Offset(w * 0.18f, h * 0.12f),
+                    size = Size(w * 0.62f, h * 0.76f),
+                    cornerRadius = CornerRadius(w * 0.07f)
+                )
+                drawRoundRect(
+                    color = Color(0xFF64748B),
+                    topLeft = Offset(w * 0.18f, h * 0.12f),
+                    size = Size(w * 0.62f, h * 0.76f),
+                    cornerRadius = CornerRadius(w * 0.07f),
+                    style = Stroke(width = w * 0.035f)
+                )
+                // Lines
+                listOf(0.28f, 0.42f, 0.56f).forEach { y ->
+                    drawRoundRect(
+                        color = Color(0xFF0A6836),
+                        topLeft = Offset(w * 0.28f, h * y),
+                        size = Size(w * 0.42f, h * 0.05f),
+                        cornerRadius = CornerRadius(3f)
+                    )
+                }
+                // Pen nib accent
+                drawLine(
+                    color = Color(0xFFD97706),
+                    start = Offset(w * 0.54f, h * 0.76f),
+                    end = Offset(w * 0.84f, h * 0.46f),
+                    strokeWidth = w * 0.07f,
+                    cap = StrokeCap.Round
+                )
+            }
         }
     }
 }

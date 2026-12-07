@@ -44,12 +44,14 @@ import com.dossierdz.app.ui.components.DzGreenHeaderBar
 import com.dossierdz.app.ui.localization.LocalAppLanguage
 import com.dossierdz.app.ui.localization.LocalAppStrings
 import com.dossierdz.app.ui.theme.DzCrimsonRed
+import com.dossierdz.app.ui.theme.DzForestGreen
 import com.dossierdz.app.ui.theme.DzGradientDarkGreen
 import com.dossierdz.app.ui.theme.DzGradientLightGreen
 
 @Composable
 fun CategoriesScreen(
     categories: List<CategoryTile>,
+    categoryCounts: Map<String, Int>,
     onSelectCategory: (CategoryTile) -> Unit,
     onOpenSearch: () -> Unit,
     onOpenDisclaimer: () -> Unit,
@@ -61,7 +63,7 @@ fun CategoriesScreen(
 
     Column(modifier = modifier.fillMaxSize()) {
         DzGreenHeaderBar(
-            title = strings.categoriesHeaderTitle,
+            title = "${strings.categoriesHeaderTitle} (${categories.size})",
             leadingContent = {
                 DossierFolderFlagMiniIcon(size = 30.dp)
             },
@@ -90,11 +92,12 @@ fun CategoriesScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     rowCategories.forEach { category ->
+                        val count = categoryCounts[category.id] ?: 0
                         Card(
                             onClick = { onSelectCategory(category) },
                             modifier = Modifier
                                 .weight(1f)
-                                .height(118.dp),
+                                .height(130.dp),
                             shape = RoundedCornerShape(16.dp),
                             colors = CardDefaults.cardColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceContainer
@@ -102,37 +105,58 @@ fun CategoriesScreen(
                             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                         ) {
-                            Column(
+                            Box(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .padding(horizontal = 6.dp, vertical = 10.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.Center
+                                    .padding(6.dp)
                             ) {
-                                ArtworkIllustration(kind = category.artwork, size = 48.dp)
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Text(
-                                    text = category.title.get(language),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Bold,
-                                    textAlign = TextAlign.Center,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                    lineHeight = 15.sp
-                                )
+                                if (count > 0) {
+                                    Surface(
+                                        shape = RoundedCornerShape(50),
+                                        color = MaterialTheme.colorScheme.primaryContainer,
+                                        modifier = Modifier.align(Alignment.TopEnd)
+                                    ) {
+                                        Text(
+                                            text = "$count",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = DzForestGreen,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                        )
+                                    }
+                                }
+
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(top = 6.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+                                    ArtworkIllustration(kind = category.artwork, size = 44.dp)
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                    Text(
+                                        text = category.title.get(language),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Bold,
+                                        textAlign = TextAlign.Center,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                        lineHeight = 15.sp
+                                    )
+                                }
                             }
                         }
                     }
 
-                    // Pad incomplete row if needed
                     repeat(3 - rowCategories.size) {
                         Spacer(modifier = Modifier.weight(1f))
                     }
                 }
             }
 
-            // Bottom Promotional / Guide Banner matching mockup ("دليلك الإداري الشامل في الجزائر")
+            // Bottom Guide Banner ("دليلك الإداري الشامل في الجزائر")
             item(key = "categories_footer_banner") {
                 Spacer(modifier = Modifier.height(4.dp))
                 Card(

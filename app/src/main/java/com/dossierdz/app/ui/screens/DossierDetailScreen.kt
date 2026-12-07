@@ -86,7 +86,7 @@ fun DossierDetailScreen(
     val checkedCount = preferences.checkedCountForDossier(dossier)
     val totalCount = dossier.requiredDocuments.size
     val progress = if (totalCount > 0) checkedCount.toFloat() / totalCount.toFloat() else 0f
-    val artwork = AlgerianDirectoryData.artworkForDossier(dossier.id)
+    val artwork = AlgerianDirectoryData.artworkForDossier(dossier)
 
     val secondaryTitle = when (language) {
         AppLanguage.AR -> dossier.title.fr
