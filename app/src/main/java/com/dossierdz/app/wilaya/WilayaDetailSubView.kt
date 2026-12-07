@@ -55,6 +55,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.dossierdz.app.ads.AdaptiveBannerAdBar
+import com.dossierdz.app.ads.DossierNativeAdCard
 import com.dossierdz.app.data.DossierRepository
 import com.dossierdz.app.ui.components.DzGreenHeaderBar
 import com.dossierdz.app.ui.theme.DzCrimsonRed
@@ -146,30 +148,34 @@ fun WilayaDetailSubView(
             }
         }
 
-        if (activeTabIndex == 0) {
-            WilayaGeneralAndLocalInfoContent(
-                wilaya = wilaya,
-                allWilayas = allWilayas,
-                weatherState = weatherState,
-                prayerTimes = prayerTimes,
-                onSelectOtherWilaya = onSelectOtherWilaya
-            )
-        } else {
-            val category = categories[activeTabIndex - 1]
-            WilayaCategoryDirectoryContent(
-                wilaya = wilaya,
-                category = category,
-                selectedSubcategory = selectedSubcategory,
-                onSelectSubcategory = { selectedSubcategory = it },
-                searchQuery = localSearchQuery,
-                onSearchQueryChange = { localSearchQuery = it },
-                mergedFacilities = mergedFacilities,
-                subcategoryStatusProvider = subcategoryStatusProvider,
-                onRequestAddFacility = onRequestAddFacility,
-                onRequestEditFacility = onRequestEditFacility,
-                onDeleteFacility = onDeleteFacility
-            )
+        Box(modifier = Modifier.weight(1f)) {
+            if (activeTabIndex == 0) {
+                WilayaGeneralAndLocalInfoContent(
+                    wilaya = wilaya,
+                    allWilayas = allWilayas,
+                    weatherState = weatherState,
+                    prayerTimes = prayerTimes,
+                    onSelectOtherWilaya = onSelectOtherWilaya
+                )
+            } else {
+                val category = categories[activeTabIndex - 1]
+                WilayaCategoryDirectoryContent(
+                    wilaya = wilaya,
+                    category = category,
+                    selectedSubcategory = selectedSubcategory,
+                    onSelectSubcategory = { selectedSubcategory = it },
+                    searchQuery = localSearchQuery,
+                    onSearchQueryChange = { localSearchQuery = it },
+                    mergedFacilities = mergedFacilities,
+                    subcategoryStatusProvider = subcategoryStatusProvider,
+                    onRequestAddFacility = onRequestAddFacility,
+                    onRequestEditFacility = onRequestEditFacility,
+                    onDeleteFacility = onDeleteFacility
+                )
+            }
         }
+
+        AdaptiveBannerAdBar(placementTag = "wilaya_detail_bottom_${wilaya.code}")
     }
 }
 
@@ -278,6 +284,11 @@ private fun WilayaGeneralAndLocalInfoContent(
                 )
                 KeyValRow("عدد السكان", wilaya.populationNote)
             }
+        }
+
+        // Native Ad between sections in Wilaya Directory (labeled "إعلان")
+        item(key = "wilaya_section_native_ad") {
+            DossierNativeAdCard(placementKey = "wilaya_between_sections_${wilaya.code}")
         }
 
         // 3. Weather & Prayer Times (Section 11)

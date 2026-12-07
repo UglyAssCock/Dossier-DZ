@@ -78,6 +78,9 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.androidx.lifecycle.process)
+    implementation(libs.google.play.services.ads)
+    implementation(libs.google.ump)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

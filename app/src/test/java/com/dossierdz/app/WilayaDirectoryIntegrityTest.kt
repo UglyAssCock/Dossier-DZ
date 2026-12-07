@@ -26,18 +26,24 @@ class WilayaDirectoryIntegrityTest {
     }
 
     @Test
-    fun `directory contains all 58 wilayas 548 dairas and 1541 communes without duplicates`() {
+    fun `directory contains all 69 wilayas 549 dairas and 1541 communes without duplicates`() {
         val payload = repository.parseDirectoryJson(loadWilayasJson())
-        assertEquals(58, payload.wilayas.size)
-        assertEquals(58, payload.wilayas.map { it.code }.toSet().size)
+        assertEquals(69, payload.wilayas.size)
+        assertEquals(69, payload.wilayas.map { it.code }.toSet().size)
 
         val totalDairas = payload.wilayas.sumOf { it.dairas.size }
         val totalCommunes = payload.wilayas.sumOf { it.communes.size }
         val totalPostOffices = payload.wilayas.sumOf { it.postOffices.size }
 
-        assertEquals(548, totalDairas)
+        assertEquals(549, totalDairas)
         assertEquals(1541, totalCommunes)
         assertTrue("Expected >3900 verified post offices, found $totalPostOffices", totalPostOffices >= 3900)
+
+        // Verify newly promoted 2026 wilayas (59..69)
+        assertEquals("أفلو", payload.wilayas.first { it.code == "59" }.nameAr)
+        assertEquals("بريكة", payload.wilayas.first { it.code == "60" }.nameAr)
+        assertEquals("بوسعادة", payload.wilayas.first { it.code == "68" }.nameAr)
+        assertEquals("الأبيض سيدي الشيخ", payload.wilayas.first { it.code == "69" }.nameAr)
 
         payload.wilayas.forEach { w ->
             assertEquals(w.communes.size, w.communes.map { it.name }.toSet().size)

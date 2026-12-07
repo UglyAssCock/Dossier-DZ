@@ -1,8 +1,10 @@
 package com.dossierdz.app.ui
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
@@ -25,8 +27,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -40,6 +42,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.dossierdz.app.ads.AdMobManager
+import com.dossierdz.app.ads.AdaptiveBannerAdBar
+import com.dossierdz.app.ads.findActivity
 import com.dossierdz.app.ui.localization.LocalAppStrings
 import com.dossierdz.app.ui.screens.CategoriesScreen
 import com.dossierdz.app.ui.screens.DisclaimerScreen
@@ -83,6 +88,7 @@ fun DossierDzRoot(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
     val currentRoute = currentDestination?.route
+    val context = LocalContext.current
 
     // Home screen has a light sky hero banner in light mode; all other routes have a deep green header bar
     val useLightWhiteStatusIcons = currentRoute != Routes.HOME || uiState.preferences.isDarkMode
@@ -125,7 +131,7 @@ fun DossierDzRoot(
             )
         )
 
-        fun navigateToTab(route: String) {
+        fun performTabNavigation(route: String) {
             navController.navigate(route) {
                 popUpTo(navController.graph.findStartDestination().id) {
                     saveState = true
@@ -133,6 +139,21 @@ fun DossierDzRoot(
                 launchSingleTop = true
                 restoreState = true
             }
+        }
+
+        fun navigateToTab(route: String) {
+            if (route == Routes.HOME && currentRoute != Routes.HOME) {
+                AdMobManager.maybeShowNaturalNavigationInterstitial(context.findActivity()) {
+                    performTabNavigation(route)
+                }
+            } else {
+                performTabNavigation(route)
+            }
+        }
+
+        fun openDossierDetail(dossierId: String) {
+            AdMobManager.recordDossierDetailOpened()
+            navController.navigate(Routes.detail(dossierId))
         }
 
         NavHost(
@@ -144,6 +165,7 @@ fun DossierDzRoot(
             composable(Routes.HOME) {
                 FiveTabScaffold(
                     tabs = tabs,
+                    bannerTag = "home_bottom_banner",
                     isSelected = { route ->
                         currentDestination?.hierarchy?.any { it.route == route } == true
                     },
@@ -160,7 +182,7 @@ fun DossierDzRoot(
                         onOpenCategories = {
                             navigateToTab(Routes.CATEGORIES)
                         },
-                        onDossierClick = { id -> navController.navigate(Routes.detail(id)) },
+                        onDossierClick = ::openDossierDetail,
                         onOpenPortals = { navController.navigate(Routes.PORTALS) },
                         onOpenWilayas = { navController.navigate(Routes.WILAYAS) },
                         onOpenDisclaimer = { navController.navigate(Routes.DISCLAIMER) },
@@ -174,6 +196,7 @@ fun DossierDzRoot(
             composable(Routes.CATEGORIES) {
                 FiveTabScaffold(
                     tabs = tabs,
+                    bannerTag = "categories_bottom_banner",
                     isSelected = { route ->
                         currentDestination?.hierarchy?.any { it.route == route } == true
                     },
@@ -201,10 +224,11 @@ fun DossierDzRoot(
                 }
             }
 
-            // Tab 3: بحث / نتائج البحث (Search & Results)
+            // Tab 3: بحث / نتائج البحث (Search & Category Results)
             composable(Routes.SEARCH) {
                 FiveTabScaffold(
                     tabs = tabs,
+                    bannerTag = "search_bottom_banner",
                     isSelected = { route ->
                         currentDestination?.hierarchy?.any { it.route == route } == true
                     },
@@ -222,7 +246,7 @@ fun DossierDzRoot(
                         onSelectCategoryFilter = viewModel::selectCategoryFilter,
                         onToggleSortOrder = viewModel::toggleSortOrder,
                         onOpenWilayas = { navController.navigate(Routes.WILAYAS) },
-                        onDossierClick = { id -> navController.navigate(Routes.detail(id)) },
+                        onDossierClick = ::openDossierDetail,
                         modifier = contentModifier
                     )
                 }
@@ -232,6 +256,7 @@ fun DossierDzRoot(
             composable(Routes.FAVORITES) {
                 FiveTabScaffold(
                     tabs = tabs,
+                    bannerTag = "favorites_bottom_banner",
                     isSelected = { route ->
                         currentDestination?.hierarchy?.any { it.route == route } == true
                     },
@@ -241,7 +266,7 @@ fun DossierDzRoot(
                         favoriteDossiers = uiState.favoriteDossiers,
                         favoriteWilayas = uiState.favoriteWilayas,
                         preferences = uiState.preferences,
-                        onDossierClick = { id -> navController.navigate(Routes.detail(id)) },
+                        onDossierClick = ::openDossierDetail,
                         onToggleFavorite = viewModel::toggleFavorite,
                         onToggleWilayaFavorite = viewModel::toggleWilayaFavorite,
                         modifier = contentModifier
@@ -253,6 +278,7 @@ fun DossierDzRoot(
             composable(Routes.PROFILE) {
                 FiveTabScaffold(
                     tabs = tabs,
+                    bannerTag = null,
                     isSelected = { route ->
                         currentDestination?.hierarchy?.any { it.route == route } == true
                     },
@@ -282,7 +308,11 @@ fun DossierDzRoot(
                     DossierDetailScreen(
                         dossier = dossier,
                         preferences = uiState.preferences,
-                        onBack = { navController.popBackStack() },
+                        onBack = {
+                            AdMobManager.maybeShowNaturalNavigationInterstitial(context.findActivity()) {
+                                navController.popBackStack()
+                            }
+                        },
                         onToggleFavorite = { viewModel.toggleFavorite(dossier.id) },
                         onToggleDocument = { docId ->
                             viewModel.toggleDocumentChecked(dossier.id, docId)
@@ -301,13 +331,17 @@ fun DossierDzRoot(
                 )
             }
 
-            // Full-screen Route: دليل الولايات (58 Wilayas Directory)
+            // Full-screen Route: دليل الولايات (69 Wilayas Directory)
             composable(Routes.WILAYAS) {
                 WilayasScreen(
                     wilayas = uiState.wilayas,
                     preferences = uiState.preferences,
                     onToggleWilayaFavorite = viewModel::toggleWilayaFavorite,
-                    onBack = { navController.popBackStack() }
+                    onBack = {
+                        AdMobManager.maybeShowNaturalNavigationInterstitial(context.findActivity()) {
+                            navController.popBackStack()
+                        }
+                    }
                 )
             }
 
@@ -325,48 +359,54 @@ fun DossierDzRoot(
 @Composable
 private fun FiveTabScaffold(
     tabs: List<BottomNavTab>,
+    bannerTag: String?,
     isSelected: (String) -> Boolean,
     onSelectTab: (String) -> Unit,
     content: @Composable (Modifier) -> Unit
 ) {
     // Each screen's top header handles statusBarsPadding() so its green/scenic header draws edge-to-edge,
-    // while NavigationBar natively handles navigationBarsPadding() at the bottom.
+    // while AdaptiveBannerAdBar stacks cleanly above NavigationBar without overlapping any content.
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            NavigationBar(
-                containerColor = MaterialTheme.colorScheme.surface,
-                tonalElevation = 6.dp
-            ) {
-                tabs.forEach { tab ->
-                    val selected = isSelected(tab.route)
-                    val label = tab.labelSelector()
-                    NavigationBarItem(
-                        selected = selected,
-                        onClick = { onSelectTab(tab.route) },
-                        icon = {
-                            Icon(
-                                imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                                contentDescription = label
+            Column(modifier = Modifier.fillMaxWidth()) {
+                if (bannerTag != null) {
+                    AdaptiveBannerAdBar(placementTag = bannerTag)
+                }
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    tonalElevation = 6.dp
+                ) {
+                    tabs.forEach { tab ->
+                        val selected = isSelected(tab.route)
+                        val label = tab.labelSelector()
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = { onSelectTab(tab.route) },
+                            icon = {
+                                Icon(
+                                    imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                                    contentDescription = label
+                                )
+                            },
+                            label = {
+                                Text(
+                                    text = label,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = DzForestGreen,
+                                selectedTextColor = DzForestGreen,
+                                indicatorColor = DzForestGreen.copy(alpha = 0.14f),
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                        },
-                        label = {
-                            Text(
-                                text = label,
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = DzForestGreen,
-                            selectedTextColor = DzForestGreen,
-                            indicatorColor = DzForestGreen.copy(alpha = 0.14f),
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                    )
+                    }
                 }
             }
         }

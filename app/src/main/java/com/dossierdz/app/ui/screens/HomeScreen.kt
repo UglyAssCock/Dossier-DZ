@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -54,6 +54,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dossierdz.app.R
+import com.dossierdz.app.ads.AdMobConfig
+import com.dossierdz.app.ads.DossierNativeAdCard
 import com.dossierdz.app.data.AppLanguage
 import com.dossierdz.app.data.ArtworkKind
 import com.dossierdz.app.data.Dossier
@@ -192,7 +194,7 @@ fun HomeScreen(
             }
         }
 
-        // 4. ⭐ خدمات مهمة (Important Services — E-Gov Portals + 58 Wilayas Directory)
+        // 4. ⭐ خدمات مهمة (Important Services — E-Gov Portals + 69 Wilayas Directory)
         item(key = "important_services") {
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
                 Row(
@@ -263,7 +265,7 @@ fun HomeScreen(
                         }
                     }
 
-                    // Sky-Blue 58 Wilayas Directory Card
+                    // Sky-Blue 69 Wilayas Directory Card
                     Card(
                         onClick = onOpenWilayas,
                         modifier = Modifier
@@ -310,6 +312,14 @@ fun HomeScreen(
             }
         }
 
+        // Native Ad between main Home sections (labeled "إعلان")
+        item(key = "home_mid_native_ad") {
+            DossierNativeAdCard(
+                placementKey = "home_mid_section",
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+        }
+
         // 5. Featured Administrative Procedures + Browse All 304 Button
         item(key = "all_dossiers_heading") {
             Row(
@@ -342,16 +352,24 @@ fun HomeScreen(
             }
         }
 
-        items(
+        itemsIndexed(
             items = dossiers,
-            key = { it.id }
-        ) { dossier ->
-            DossierRowCard(
-                dossier = dossier,
-                checkedDocsCount = preferences.checkedCountForDossier(dossier),
-                onClick = { onDossierClick(dossier.id) },
-                modifier = Modifier.padding(horizontal = 16.dp)
-            )
+            key = { _, it -> it.id }
+        ) { index, dossier ->
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                DossierRowCard(
+                    dossier = dossier,
+                    checkedDocsCount = preferences.checkedCountForDossier(dossier),
+                    onClick = { onDossierClick(dossier.id) },
+                    modifier = Modifier.padding(horizontal = 16.dp)
+                )
+                if ((index + 1) % AdMobConfig.NATIVE_AD_INTERVAL == 0) {
+                    DossierNativeAdCard(
+                        placementKey = "home_dossier_native_${index / AdMobConfig.NATIVE_AD_INTERVAL}",
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
+                }
+            }
         }
 
         item(key = "browse_all_cta") {

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -62,6 +63,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.dossierdz.app.ads.AdMobConfig
+import com.dossierdz.app.ads.AdaptiveBannerAdBar
+import com.dossierdz.app.ads.DossierNativeAdCard
 import com.dossierdz.app.data.UserPreferencesState
 import com.dossierdz.app.data.Wilaya
 import com.dossierdz.app.ui.components.DzGreenHeaderBar
@@ -243,7 +247,7 @@ fun WilayasScreen(
                     containerColor = MaterialTheme.colorScheme.background,
                     topBar = {
                         DzGreenHeaderBar(
-                            title = "دليل الولايات (58 ولاية)",
+                            title = "دليل الولايات (69 ولاية)",
                             onBack = onBack,
                             actions = {
                                 IconButton(
@@ -281,6 +285,15 @@ fun WilayasScreen(
                                 }
                             }
                         )
+                    },
+                    bottomBar = {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .navigationBarsPadding()
+                        ) {
+                            AdaptiveBannerAdBar(placementTag = "wilayas_directory_bottom")
+                        }
                     }
                 ) { innerPadding ->
                     Column(
@@ -288,7 +301,6 @@ fun WilayasScreen(
                             .fillMaxSize()
                             .padding(innerPadding)
                             .consumeWindowInsets(innerPadding)
-                            .navigationBarsPadding()
                     ) {
                         // Quick Action Strip: Map & Nearby | Emergency | Data Management
                         Row(
@@ -440,84 +452,91 @@ fun WilayasScreen(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
-                                items(items = dirState.globalHits, key = { it.id }) { hit ->
-                                    Card(
-                                        onClick = { directoryViewModel.openWilayaDetail(hit.wilayaCode) },
-                                        modifier = Modifier.fillMaxWidth(),
-                                        shape = RoundedCornerShape(16.dp),
-                                        colors = CardDefaults.cardColors(
-                                            containerColor = MaterialTheme.colorScheme.surfaceContainer
-                                        ),
-                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                                    ) {
-                                        Column(
-                                            modifier = Modifier.padding(14.dp),
-                                            verticalArrangement = Arrangement.spacedBy(5.dp)
+                                itemsIndexed(items = dirState.globalHits, key = { _, it -> it.id }) { index, hit ->
+                                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        Card(
+                                            onClick = { directoryViewModel.openWilayaDetail(hit.wilayaCode) },
+                                            modifier = Modifier.fillMaxWidth(),
+                                            shape = RoundedCornerShape(16.dp),
+                                            colors = CardDefaults.cardColors(
+                                                containerColor = MaterialTheme.colorScheme.surfaceContainer
+                                            ),
+                                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                                         ) {
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                horizontalArrangement = Arrangement.SpaceBetween
+                                            Column(
+                                                modifier = Modifier.padding(14.dp),
+                                                verticalArrangement = Arrangement.spacedBy(5.dp)
                                             ) {
-                                                Text(
-                                                    text = hit.badgeAr,
-                                                    style = MaterialTheme.typography.labelMedium,
-                                                    color = DzForestGreen,
-                                                    fontWeight = FontWeight.Bold
-                                                )
-                                                hit.distanceKm?.let { km ->
+                                                Row(
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                    horizontalArrangement = Arrangement.SpaceBetween
+                                                ) {
                                                     Text(
-                                                        text = "$km كم",
+                                                        text = hit.badgeAr,
                                                         style = MaterialTheme.typography.labelMedium,
                                                         color = DzForestGreen,
                                                         fontWeight = FontWeight.Bold
                                                     )
-                                                }
-                                            }
-                                            Text(
-                                                text = hit.titleAr,
-                                                style = MaterialTheme.typography.titleMedium,
-                                                fontWeight = FontWeight.Bold
-                                            )
-                                            Text(
-                                                text = hit.subtitleAr,
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                                OutlinedButton(
-                                                    onClick = { directoryViewModel.openWilayaDetail(hit.wilayaCode) },
-                                                    shape = RoundedCornerShape(50)
-                                                ) {
-                                                    Text("فتح ملف ولاية ${hit.wilayaNameAr}")
-                                                }
-                                                OutlinedButton(
-                                                    onClick = {
-                                                        openInGoogleMaps(
-                                                            context = context,
-                                                            lat = hit.lat,
-                                                            lon = hit.lon,
-                                                            labelQueryAr = "${hit.titleAr} ولاية ${hit.wilayaNameAr} الجزائر"
+                                                    hit.distanceKm?.let { km ->
+                                                        Text(
+                                                            text = "$km كم",
+                                                            style = MaterialTheme.typography.labelMedium,
+                                                            color = DzForestGreen,
+                                                            fontWeight = FontWeight.Bold
                                                         )
-                                                    },
-                                                    shape = RoundedCornerShape(50)
-                                                ) {
-                                                    Text("الخريطة")
+                                                    }
                                                 }
-                                                if (hit.phone.isNotBlank()) {
+                                                Text(
+                                                    text = hit.titleAr,
+                                                    style = MaterialTheme.typography.titleMedium,
+                                                    fontWeight = FontWeight.Bold
+                                                )
+                                                Text(
+                                                    text = hit.subtitleAr,
+                                                    style = MaterialTheme.typography.bodyMedium,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                                     OutlinedButton(
-                                                        onClick = { dialPhoneNumber(context, hit.phone) },
+                                                        onClick = { directoryViewModel.openWilayaDetail(hit.wilayaCode) },
                                                         shape = RoundedCornerShape(50)
                                                     ) {
-                                                        Text("اتصال")
+                                                        Text("فتح ملف ولاية ${hit.wilayaNameAr}")
+                                                    }
+                                                    OutlinedButton(
+                                                        onClick = {
+                                                            openInGoogleMaps(
+                                                                context = context,
+                                                                lat = hit.lat,
+                                                                lon = hit.lon,
+                                                                labelQueryAr = "${hit.titleAr} ولاية ${hit.wilayaNameAr} الجزائر"
+                                                            )
+                                                        },
+                                                        shape = RoundedCornerShape(50)
+                                                    ) {
+                                                        Text("الخريطة")
+                                                    }
+                                                    if (hit.phone.isNotBlank()) {
+                                                        OutlinedButton(
+                                                            onClick = { dialPhoneNumber(context, hit.phone) },
+                                                            shape = RoundedCornerShape(50)
+                                                        ) {
+                                                            Text("اتصال")
+                                                        }
                                                     }
                                                 }
                                             }
+                                        }
+                                        if ((index + 1) % AdMobConfig.NATIVE_AD_INTERVAL == 0) {
+                                            DossierNativeAdCard(
+                                                placementKey = "wilayas_search_native_${index / AdMobConfig.NATIVE_AD_INTERVAL}"
+                                            )
                                         }
                                     }
                                 }
                             }
                         } else {
-                            // Full 58 Algerian Wilayas Directory List
+                            // Full 69 Algerian Wilayas Directory List
                             val fullProfiles = dirState.payload.wilayas
                             LazyColumn(
                                 modifier = Modifier.fillMaxSize(),
@@ -526,7 +545,7 @@ fun WilayasScreen(
                             ) {
                                 item(key = "last_updated_note") {
                                     Text(
-                                        text = "يشمل الدليل 58 ولاية، 548 دائرة، 1,541 بلدية و3,927 مكتب بريد موثّق • آخر تحديث: ${dirState.effectiveLastUpdated}",
+                                        text = "يشمل الدليل 69 ولاية، 549 دائرة، 1,541 بلدية و3,927 مكتب بريد موثّق • آخر تحديث: ${dirState.effectiveLastUpdated}",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.padding(horizontal = 4.dp)
@@ -534,62 +553,69 @@ fun WilayasScreen(
                                 }
 
                                 if (fullProfiles.isNotEmpty()) {
-                                    items(items = fullProfiles, key = { it.code }) { w ->
+                                    itemsIndexed(items = fullProfiles, key = { _, it -> it.code }) { index, w ->
                                         val isFav = preferences.isWilayaFavorite(w.code)
-                                        Card(
-                                            onClick = { directoryViewModel.openWilayaDetail(w.code) },
-                                            modifier = Modifier.fillMaxWidth(),
-                                            shape = RoundedCornerShape(16.dp),
-                                            colors = CardDefaults.cardColors(
-                                                containerColor = MaterialTheme.colorScheme.surfaceContainer
-                                            ),
-                                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                                        ) {
-                                            Row(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .padding(horizontal = 14.dp, vertical = 12.dp),
-                                                verticalAlignment = Alignment.CenterVertically
+                                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                            Card(
+                                                onClick = { directoryViewModel.openWilayaDetail(w.code) },
+                                                modifier = Modifier.fillMaxWidth(),
+                                                shape = RoundedCornerShape(16.dp),
+                                                colors = CardDefaults.cardColors(
+                                                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                                                ),
+                                                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                                             ) {
-                                                Surface(
-                                                    shape = CircleShape,
-                                                    color = DzForestGreen,
-                                                    modifier = Modifier.size(44.dp)
+                                                Row(
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                                                    verticalAlignment = Alignment.CenterVertically
                                                 ) {
-                                                    Box(contentAlignment = Alignment.Center) {
+                                                    Surface(
+                                                        shape = CircleShape,
+                                                        color = DzForestGreen,
+                                                        modifier = Modifier.size(44.dp)
+                                                    ) {
+                                                        Box(contentAlignment = Alignment.Center) {
+                                                            Text(
+                                                                text = w.code,
+                                                                style = MaterialTheme.typography.titleMedium,
+                                                                color = Color.White,
+                                                                fontWeight = FontWeight.Bold
+                                                            )
+                                                        }
+                                                    }
+
+                                                    Spacer(modifier = Modifier.width(12.dp))
+
+                                                    Column(modifier = Modifier.weight(1f)) {
                                                         Text(
-                                                            text = w.code,
+                                                            text = "${w.code} - ${w.nameAr}",
                                                             style = MaterialTheme.typography.titleMedium,
-                                                            color = Color.White,
+                                                            color = MaterialTheme.colorScheme.onSurface,
                                                             fontWeight = FontWeight.Bold
+                                                        )
+                                                        Text(
+                                                            text = "${w.dairasCount} دوائر • ${w.communesCount} بلدية • البريد: ${w.postalCode} • الهاتف: ${w.phonePrefix}",
+                                                            style = MaterialTheme.typography.bodyMedium,
+                                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                        )
+                                                    }
+
+                                                    IconButton(onClick = { onToggleWilayaFavorite(w.code) }) {
+                                                        Icon(
+                                                            imageVector = if (isFav) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                                                            contentDescription = "المفضلة",
+                                                            tint = if (isFav) DzCrimsonRed else MaterialTheme.colorScheme.onSurfaceVariant
                                                         )
                                                     }
                                                 }
-
-                                                Spacer(modifier = Modifier.width(12.dp))
-
-                                                Column(modifier = Modifier.weight(1f)) {
-                                                    Text(
-                                                        text = "${w.code} - ${w.nameAr}",
-                                                        style = MaterialTheme.typography.titleMedium,
-                                                        color = MaterialTheme.colorScheme.onSurface,
-                                                        fontWeight = FontWeight.Bold
-                                                    )
-                                                    Text(
-                                                        text = "${w.dairasCount} دوائر • ${w.communesCount} بلدية • البريد: ${w.postalCode} • الهاتف: ${w.phonePrefix}",
-                                                        style = MaterialTheme.typography.bodyMedium,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                                    )
-                                                }
-
-                                                IconButton(onClick = { onToggleWilayaFavorite(w.code) }) {
-                                                    Icon(
-                                                        imageVector = if (isFav) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-                                                        contentDescription = "المفضلة",
-                                                        tint = if (isFav) DzCrimsonRed else MaterialTheme.colorScheme.onSurfaceVariant
-                                                    )
-                                                }
+                                            }
+                                            if ((index + 1) % AdMobConfig.NATIVE_AD_INTERVAL == 0) {
+                                                DossierNativeAdCard(
+                                                    placementKey = "wilayas_list_native_${index / AdMobConfig.NATIVE_AD_INTERVAL}"
+                                                )
                                             }
                                         }
                                     }

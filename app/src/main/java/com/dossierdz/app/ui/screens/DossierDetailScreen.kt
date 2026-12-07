@@ -1,5 +1,6 @@
 package com.dossierdz.app.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -57,10 +58,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import com.dossierdz.app.ads.AdaptiveBannerAdBar
 import com.dossierdz.app.data.AlgerianDirectoryData
 import com.dossierdz.app.data.AppLanguage
 import com.dossierdz.app.data.Dossier
 import com.dossierdz.app.data.UserPreferencesState
+import com.dossierdz.app.templates.ReadyLetterExportSection
 import com.dossierdz.app.ui.components.ArtworkIllustration
 import com.dossierdz.app.ui.components.DzGreenHeaderBar
 import com.dossierdz.app.ui.components.openExternalUrl
@@ -81,6 +84,10 @@ fun DossierDetailScreen(
     val language = LocalAppLanguage.current
     val strings = LocalAppStrings.current
     val context = LocalContext.current
+
+    BackHandler {
+        onBack()
+    }
 
     val isFavorite = preferences.isFavorite(dossier.id)
     val checkedCount = preferences.checkedCountForDossier(dossier)
@@ -137,41 +144,47 @@ fun DossierDetailScreen(
                 color = MaterialTheme.colorScheme.surface,
                 shadowElevation = 8.dp
             ) {
-                Box(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .navigationBarsPadding()
-                        .padding(horizontal = 16.dp, vertical = 12.dp)
                 ) {
-                    Button(
-                        onClick = {
-                            openExternalUrl(
-                                context = context,
-                                url = dossier.officialSourceUrl,
-                                fallbackErrorMessage = strings.browserErrorToast
-                            )
-                        },
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(52.dp),
-                        shape = RoundedCornerShape(50),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = DzForestGreen,
-                            contentColor = Color.White
-                        )
+                            .padding(horizontal = 16.dp, vertical = 10.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Language,
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = strings.officialWebsiteButton,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
+                        Button(
+                            onClick = {
+                                openExternalUrl(
+                                    context = context,
+                                    url = dossier.officialSourceUrl,
+                                    fallbackErrorMessage = strings.browserErrorToast
+                                )
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(50.dp),
+                            shape = RoundedCornerShape(50),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = DzForestGreen,
+                                contentColor = Color.White
+                            )
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Language,
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = strings.officialWebsiteButton,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                     }
+                    AdaptiveBannerAdBar(placementTag = "detail_${dossier.id}")
                 }
             }
         }
@@ -252,6 +265,13 @@ fun DossierDetailScreen(
                             }
                         }
                     }
+                }
+            }
+
+            // 1B. Ready-to-Download PDF & Word (.docx) Generator for Administrative Letter Templates (نماذج الطلبات الخطية)
+            if (dossier.categoryId == "cat_15_letters_templates") {
+                item(key = "ready_letter_pdf_word_exporter") {
+                    ReadyLetterExportSection(dossier = dossier)
                 }
             }
 

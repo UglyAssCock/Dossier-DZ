@@ -61,11 +61,50 @@ class DossierSearchAndSchemaTest {
     }
 
     @Test
-    fun `official portals and 58 wilayas are complete`() {
+    fun `official portals and 69 wilayas are complete`() {
         val urls = repository.getOfficialPortals().map { it.url }.toSet()
         assertTrue("https://dzds.dz" in urls)
         assertTrue("https://services.interieur.gov.dz" in urls)
         assertTrue("https://www.mfa.gov.dz" in urls)
-        assertEquals(58, AlgerianDirectoryData.wilayas.size)
+        assertEquals(69, AlgerianDirectoryData.wilayas.size)
+        assertEquals("أفلو", AlgerianDirectoryData.wilayas.first { it.code == "59" }.nameAr)
+        assertEquals("بوسعادة", AlgerianDirectoryData.wilayas.first { it.code == "68" }.nameAr)
+        assertEquals("الأبيض سيدي الشيخ", AlgerianDirectoryData.wilayas.first { it.code == "69" }.nameAr)
+    }
+
+    @Test
+    fun `letter template exporter generates valid OpenXML Word docx with Arabic RTL paragraphs`() {
+        val dossiers = repository.parseDossiersJson(loadAssetsJson()).dossiers
+        val letterDossiers = dossiers.filter { it.categoryId == "cat_15_letters_templates" }
+        assertTrue("Expected 20 letter templates, found ${letterDossiers.size}", letterDossiers.size >= 20)
+
+        val sample = letterDossiers.first()
+        val lines = com.dossierdz.app.templates.LetterTemplateExporter.buildFormalArabicLetterLines(
+            dossier = sample,
+            inputs = com.dossierdz.app.templates.LetterFieldInputs(
+                fullName = "أحمد بن محمد",
+                cityWilaya = "الجزائر"
+            ),
+            includeExtendedVariant = true
+        )
+        assertTrue(lines.any { it.contains("أحمد بن محمد") })
+        assertTrue(lines.any { it.contains(sample.title.ar) })
+
+        val docxBytes = com.dossierdz.app.templates.LetterTemplateExporter.generateDocxBytes(lines, copiesCount = 1)
+        assertTrue(docxBytes.size > 500)
+
+        val entries = mutableMapOf<String, String>()
+        java.util.zip.ZipInputStream(java.io.ByteArrayInputStream(docxBytes)).use { zis ->
+            var entry = zis.nextEntry
+            while (entry != null) {
+                entries[entry.name] = zis.readBytes().toString(Charsets.UTF_8)
+                entry = zis.nextEntry
+            }
+        }
+        assertTrue("[Content_Types].xml" in entries)
+        assertTrue("word/document.xml" in entries)
+        val docXml = entries.getValue("word/document.xml")
+        assertTrue(docXml.contains("<w:bidi/>"))
+        assertTrue(docXml.contains("أحمد بن محمد"))
     }
 }

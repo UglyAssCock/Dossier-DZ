@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ArrowDropDown
@@ -41,6 +41,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.dossierdz.app.ads.AdMobConfig
+import com.dossierdz.app.ads.DossierNativeAdCard
 import com.dossierdz.app.data.CategoryTile
 import com.dossierdz.app.data.Dossier
 import com.dossierdz.app.data.UserPreferencesState
@@ -222,15 +224,22 @@ fun SearchScreen(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                items(
+                itemsIndexed(
                     items = dossiers,
-                    key = { it.id }
-                ) { dossier ->
-                    DossierRowCard(
-                        dossier = dossier,
-                        checkedDocsCount = preferences.checkedCountForDossier(dossier),
-                        onClick = { onDossierClick(dossier.id) }
-                    )
+                    key = { _, it -> it.id }
+                ) { index, dossier ->
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        DossierRowCard(
+                            dossier = dossier,
+                            checkedDocsCount = preferences.checkedCountForDossier(dossier),
+                            onClick = { onDossierClick(dossier.id) }
+                        )
+                        if ((index + 1) % AdMobConfig.NATIVE_AD_INTERVAL == 0) {
+                            DossierNativeAdCard(
+                                placementKey = "search_native_${selectedCategoryId.orEmpty()}_${index / AdMobConfig.NATIVE_AD_INTERVAL}"
+                            )
+                        }
+                    }
                 }
                 item { Spacer(modifier = Modifier.height(12.dp)) }
             }

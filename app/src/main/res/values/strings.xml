@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DOSSIER DZ</string>
+    <!--
+        Google AdMob App ID (Currently set to official Google Test App ID).
+        Before Play Store release, replace with your real AdMob App ID: ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
+    -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
 </resources>

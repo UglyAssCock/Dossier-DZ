@@ -158,7 +158,7 @@ object AlgerianDirectoryData {
         "visa_schengen_general"
     )
 
-    // All 58 Algerian Wilayas
+    // All 69 Algerian Wilayas
     val wilayas: List<Wilaya> = listOf(
         Wilaya("01", "أدرار", "Adrar"),
         Wilaya("02", "الشلف", "Chlef"),
@@ -217,6 +217,17 @@ object AlgerianDirectoryData {
         Wilaya("55", "تقرت", "Touggourt"),
         Wilaya("56", "جانت", "Djanet"),
         Wilaya("57", "المغير", "El M'Ghair"),
-        Wilaya("58", "المنيعة", "El Meniaa")
+        Wilaya("58", "المنيعة", "El Meniaa"),
+        Wilaya("59", "أفلو", "Aflou"),
+        Wilaya("60", "بريكة", "Barika"),
+        Wilaya("61", "القنطرة", "El Kantara"),
+        Wilaya("62", "بئر العاتر", "Bir El Ater"),
+        Wilaya("63", "العريشة", "El Aricha"),
+        Wilaya("64", "قصر الشلالة", "Ksar Chellala"),
+        Wilaya("65", "عين وسارة", "Aïn Ouessara"),
+        Wilaya("66", "مسعد", "Messaad"),
+        Wilaya("67", "قصر البخاري", "Ksar El Boukhari"),
+        Wilaya("68", "بوسعادة", "Bou Saâda"),
+        Wilaya("69", "الأبيض سيدي الشيخ", "El Abiodh Sidi Cheikh")
     )
 }
