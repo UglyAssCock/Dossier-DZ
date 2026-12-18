@@ -1,5 +1,6 @@
 package com.dossierdz.app.wilaya
 
+import com.dossierdz.app.ui.motion.pressScale
 import android.annotation.SuppressLint
 import android.view.MotionEvent
 import android.view.ViewGroup
@@ -165,7 +166,7 @@ fun GeoAlgeriaInteractiveMapCard(
             ) {
                 FilledTonalButton(
                     onClick = { showFullScreenMap = true },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).pressScale(),
                     shape = RoundedCornerShape(50)
                 ) {
                     Icon(imageVector = Icons.Outlined.Fullscreen, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -177,7 +178,7 @@ fun GeoAlgeriaInteractiveMapCard(
                     onClick = {
                         openExternalUrl(context, GEO_ALGERIA_URL, "تعذّر فتح الخريطة التفاعلية")
                     },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).pressScale(),
                     shape = RoundedCornerShape(50)
                 ) {
                     Icon(imageVector = Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -293,6 +294,7 @@ private fun GeoAlgeriaWebViewViewport(
                         isLoading = true
                         webView.reload()
                     },
+                    modifier = Modifier.pressScale(),
                     shape = RoundedCornerShape(50)
                 ) {
                     Icon(imageVector = Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))

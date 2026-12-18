@@ -1,5 +1,8 @@
 package com.dossierdz.app.ui.screens
 
+import com.dossierdz.app.ui.motion.rememberEntranceStagger
+import com.dossierdz.app.ui.motion.staggerEnter
+import com.dossierdz.app.ui.motion.pressScale
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -106,6 +109,8 @@ fun HomeScreen(
         QuickDocItem("unemployment_grant_minha", strings.quickWork, ArtworkKind.BRIEFCASE)
     )
 
+    val stagger = rememberEntranceStagger("home")
+
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 20.dp),
@@ -128,13 +133,19 @@ fun HomeScreen(
                 title = strings.latestUpdatesTitle,
                 subtitle = strings.latestUpdatesSubtitle,
                 onClick = onOpenDisclaimer,
-                modifier = Modifier.padding(horizontal = 16.dp)
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .staggerEnter(stagger, 1)
             )
         }
 
-        // 3. 🔥 أكثر الوثائق طلباً (Most Requested Documents — 4 Quick-Access Tiles)
+        // 3. أكثر الوثائق طلباً (Most Requested Documents — 4 Quick-Access Tiles)
         item(key = "most_requested") {
-            Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+            Column(
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .staggerEnter(stagger, 2)
+            ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -162,12 +173,12 @@ fun HomeScreen(
                     quickDocs.forEach { item ->
                         Card(
                             onClick = { onDossierClick(item.dossierId) },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).pressScale(),
                             shape = RoundedCornerShape(16.dp),
                             colors = CardDefaults.cardColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceContainer
                             ),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                         ) {
                             Column(
@@ -194,9 +205,13 @@ fun HomeScreen(
             }
         }
 
-        // 4. ⭐ خدمات مهمة (Important Services — E-Gov Portals + 69 Wilayas Directory)
+        // 4. خدمات مهمة (Important Services — E-Gov Portals + 69 Wilayas Directory)
         item(key = "important_services") {
-            Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+            Column(
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .staggerEnter(stagger, 3)
+            ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -226,12 +241,13 @@ fun HomeScreen(
                         onClick = onOpenPortals,
                         modifier = Modifier
                             .weight(1f)
-                            .height(118.dp),
+                            .height(118.dp)
+                            .pressScale(),
                         shape = RoundedCornerShape(18.dp),
                         colors = CardDefaults.cardColors(
                             containerColor = if (isDark) DzMintTileDark else DzMintTileLight
                         ),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                     ) {
                         Column(
                             modifier = Modifier
@@ -270,12 +286,13 @@ fun HomeScreen(
                         onClick = onOpenWilayas,
                         modifier = Modifier
                             .weight(1f)
-                            .height(118.dp),
+                            .height(118.dp)
+                            .pressScale(),
                         shape = RoundedCornerShape(18.dp),
                         colors = CardDefaults.cardColors(
                             containerColor = if (isDark) DzSkyTileDark else DzSkyTileLight
                         ),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                     ) {
                         Column(
                             modifier = Modifier
@@ -338,6 +355,7 @@ fun HomeScreen(
                 )
                 Surface(
                     onClick = onOpenCategories,
+                    modifier = Modifier.pressScale(),
                     shape = RoundedCornerShape(50),
                     color = MaterialTheme.colorScheme.primaryContainer
                 ) {
@@ -356,7 +374,10 @@ fun HomeScreen(
             items = dossiers,
             key = { _, it -> it.id }
         ) { index, dossier ->
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(
+                modifier = Modifier.staggerEnter(stagger, index + 4),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
                 DossierRowCard(
                     dossier = dossier,
                     checkedDocsCount = preferences.checkedCountForDossier(dossier),
@@ -377,7 +398,8 @@ fun HomeScreen(
                 onClick = onOpenSearch,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
+                    .padding(horizontal = 16.dp)
+                    .pressScale(),
                 shape = RoundedCornerShape(50),
                 color = DzForestGreen
             ) {
@@ -572,11 +594,12 @@ private fun HomeScenicHeroSection(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .pressScale()
                     .clip(RoundedCornerShape(50))
                     .clickable(onClick = onOpenSearch),
                 shape = RoundedCornerShape(50),
                 color = MaterialTheme.colorScheme.surface,
-                shadowElevation = 4.dp,
+                shadowElevation = 1.dp,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
             ) {
                 Row(

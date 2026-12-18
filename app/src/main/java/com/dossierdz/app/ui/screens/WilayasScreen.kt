@@ -1,5 +1,7 @@
 package com.dossierdz.app.ui.screens
 
+import com.dossierdz.app.ui.motion.popOnActivate
+import com.dossierdz.app.ui.motion.pressScale
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
@@ -313,7 +315,7 @@ fun WilayasScreen(
                                 onClick = {
                                     directoryViewModel.navigateToSubScreen(WilayaSubScreen.MAP_AND_NEARBY)
                                 },
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).pressScale(),
                                 shape = RoundedCornerShape(12.dp),
                                 color = MaterialTheme.colorScheme.primaryContainer
                             ) {
@@ -332,7 +334,7 @@ fun WilayasScreen(
                                 onClick = {
                                     directoryViewModel.navigateToSubScreen(WilayaSubScreen.EMERGENCY_DIRECTORY)
                                 },
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).pressScale(),
                                 shape = RoundedCornerShape(12.dp),
                                 color = DzCrimsonRed.copy(alpha = 0.12f)
                             ) {
@@ -351,7 +353,7 @@ fun WilayasScreen(
                                 onClick = {
                                     directoryViewModel.navigateToSubScreen(WilayaSubScreen.ADMIN_DATA_MANAGEMENT)
                                 },
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).pressScale(),
                                 shape = RoundedCornerShape(12.dp),
                                 color = MaterialTheme.colorScheme.secondaryContainer
                             ) {
@@ -411,6 +413,7 @@ fun WilayasScreen(
                                     directoryViewModel.refreshDeviceGpsLocation(context)
                                     directoryViewModel.toggleSortByNearest()
                                 },
+                                modifier = Modifier.pressScale(),
                                 leadingIcon = {
                                     Icon(imageVector = Icons.Outlined.NearMe, contentDescription = null, modifier = Modifier.size(16.dp))
                                 },
@@ -426,6 +429,7 @@ fun WilayasScreen(
                                 FilterChip(
                                     selected = dirState.globalFilter == f,
                                     onClick = { directoryViewModel.onGlobalFilterChange(f) },
+                                    modifier = Modifier.pressScale(),
                                     label = { Text(f.labelAr) },
                                     colors = FilterChipDefaults.filterChipColors(
                                         selectedContainerColor = DzForestGreen,
@@ -456,7 +460,7 @@ fun WilayasScreen(
                                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                         Card(
                                             onClick = { directoryViewModel.openWilayaDetail(hit.wilayaCode) },
-                                            modifier = Modifier.fillMaxWidth(),
+                                            modifier = Modifier.fillMaxWidth().pressScale(),
                                             shape = RoundedCornerShape(16.dp),
                                             colors = CardDefaults.cardColors(
                                                 containerColor = MaterialTheme.colorScheme.surfaceContainer
@@ -499,6 +503,7 @@ fun WilayasScreen(
                                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                                     OutlinedButton(
                                                         onClick = { directoryViewModel.openWilayaDetail(hit.wilayaCode) },
+                                                        modifier = Modifier.pressScale(),
                                                         shape = RoundedCornerShape(50)
                                                     ) {
                                                         Text("فتح ملف ولاية ${hit.wilayaNameAr}")
@@ -512,6 +517,7 @@ fun WilayasScreen(
                                                                 labelQueryAr = "${hit.titleAr} ولاية ${hit.wilayaNameAr} الجزائر"
                                                             )
                                                         },
+                                                        modifier = Modifier.pressScale(),
                                                         shape = RoundedCornerShape(50)
                                                     ) {
                                                         Text("الخريطة")
@@ -519,6 +525,7 @@ fun WilayasScreen(
                                                     if (hit.phone.isNotBlank()) {
                                                         OutlinedButton(
                                                             onClick = { dialPhoneNumber(context, hit.phone) },
+                                                            modifier = Modifier.pressScale(),
                                                             shape = RoundedCornerShape(50)
                                                         ) {
                                                             Text("اتصال")
@@ -558,12 +565,12 @@ fun WilayasScreen(
                                         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                             Card(
                                                 onClick = { directoryViewModel.openWilayaDetail(w.code) },
-                                                modifier = Modifier.fillMaxWidth(),
+                                                modifier = Modifier.fillMaxWidth().pressScale(),
                                                 shape = RoundedCornerShape(16.dp),
                                                 colors = CardDefaults.cardColors(
                                                     containerColor = MaterialTheme.colorScheme.surfaceContainer
                                                 ),
-                                                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                                                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                                             ) {
                                                 Row(
@@ -607,7 +614,8 @@ fun WilayasScreen(
                                                         Icon(
                                                             imageVector = if (isFav) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
                                                             contentDescription = "المفضلة",
-                                                            tint = if (isFav) DzCrimsonRed else MaterialTheme.colorScheme.onSurfaceVariant
+                                                            tint = if (isFav) DzCrimsonRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                                                            modifier = Modifier.popOnActivate(isFav)
                                                         )
                                                     }
                                                 }

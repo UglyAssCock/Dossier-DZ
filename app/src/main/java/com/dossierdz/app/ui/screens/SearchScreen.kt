@@ -1,5 +1,8 @@
 package com.dossierdz.app.ui.screens
 
+import com.dossierdz.app.ui.motion.rememberEntranceStagger
+import com.dossierdz.app.ui.motion.staggerEnter
+import com.dossierdz.app.ui.motion.pressScale
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -128,7 +131,7 @@ fun SearchScreen(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // 3 Filter Pills Row matching mockup: جميع الولايات ▾ | جميع الفئات ▾ | الأحدث ▾
+            // 3 Filter Pills Row matching mockup: جميع الولايات | جميع الفئات | الأحدث
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -219,6 +222,7 @@ fun SearchScreen(
                 )
             }
         } else {
+            val stagger = rememberEntranceStagger("search")
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
@@ -228,7 +232,10 @@ fun SearchScreen(
                     items = dossiers,
                     key = { _, it -> it.id }
                 ) { index, dossier ->
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(
+                        modifier = Modifier.staggerEnter(stagger, index),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
                         DossierRowCard(
                             dossier = dossier,
                             checkedDocsCount = preferences.checkedCountForDossier(dossier),
@@ -256,7 +263,7 @@ private fun FilterDropdownPill(
 ) {
     Surface(
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier.pressScale(),
         shape = RoundedCornerShape(50),
         color = if (isActive) {
             MaterialTheme.colorScheme.primaryContainer

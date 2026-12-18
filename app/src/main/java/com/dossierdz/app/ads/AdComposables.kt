@@ -14,6 +14,14 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.ComponentActivity
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import com.dossierdz.app.ui.motion.DzMotion
+import com.dossierdz.app.ui.theme.DzShape
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -123,8 +131,17 @@ fun AdaptiveBannerAdBar(
         }
     }
 
+    // Fade the creative in once it has filled instead of letting it pop into place.
+    val bannerAlpha by animateFloatAsState(
+        targetValue = if (adLoaded) 1f else 0f,
+        animationSpec = tween(DzMotion.DurationMedium, easing = DzMotion.EaseOut),
+        label = "bannerAlpha"
+    )
+
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .graphicsLayer { alpha = bannerAlpha },
         color = MaterialTheme.colorScheme.surface
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -156,6 +173,12 @@ fun DossierNativeAdCard(
     val canRequestAds by AdMobManager.canRequestAds.collectAsStateWithLifecycle()
     if (!canRequestAds) return
 
+    val nativeUnitId = AdMobConfig.NATIVE_AD_UNIT_ID
+    if (nativeUnitId == null) {
+        InlineBannerAdCard(placementKey = placementKey, modifier = modifier)
+        return
+    }
+
     val context = LocalContext.current
     var loadedNativeAd by remember(placementKey) { mutableStateOf<NativeAd?>(null) }
 
@@ -163,7 +186,7 @@ fun DossierNativeAdCard(
         var activeAd: NativeAd? = null
         var disposed = false
 
-        val adLoader = AdLoader.Builder(context, AdMobConfig.NATIVE_AD_UNIT_ID)
+        val adLoader = AdLoader.Builder(context, nativeUnitId)
             .forNativeAd { nativeAd ->
                 if (disposed) {
                     nativeAd.destroy()
@@ -243,6 +266,91 @@ fun DossierNativeAdCard(
                     }
                 )
             }
+        }
+    }
+}
+
+/**
+ * In-feed inline banner (300x250 medium rectangle) used where a native slot exists but no
+ * native ad unit is configured. Reuses the banner unit, stays collapsed until it fills,
+ * and is labeled as an advertisement so it never reads as administrative content.
+ */
+@Composable
+private fun InlineBannerAdCard(
+    placementKey: String,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var adLoaded by remember(placementKey) { mutableStateOf(false) }
+
+    val adView = remember(context, placementKey) {
+        AdView(context).apply {
+            adUnitId = AdMobConfig.BANNER_AD_UNIT_ID
+            setAdSize(AdSize.MEDIUM_RECTANGLE)
+            adListener = object : AdListener() {
+                override fun onAdLoaded() {
+                    adLoaded = true
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    adLoaded = false
+                }
+            }
+            loadAd(AdRequest.Builder().build())
+        }
+    }
+
+    DisposableEffect(lifecycleOwner, adView) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> adView.resume()
+                Lifecycle.Event.ON_PAUSE -> adView.pause()
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            adView.destroy()
+        }
+    }
+
+    val alpha by animateFloatAsState(
+        targetValue = if (adLoaded) 1f else 0f,
+        animationSpec = tween(DzMotion.DurationMedium, easing = DzMotion.EaseOut),
+        label = "inlineAdAlpha"
+    )
+
+    // Keep the AdView attached (it must be in the hierarchy to load) but take no space until filled.
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .then(if (adLoaded) Modifier else Modifier.height(0.dp))
+            .graphicsLayer { this.alpha = alpha },
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "إعلان",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 6.dp)
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(DzShape.CardRadius))
+                .background(MaterialTheme.colorScheme.surfaceContainer),
+            contentAlignment = Alignment.Center
+        ) {
+            AndroidView(
+                factory = {
+                    (adView.parent as? ViewGroup)?.removeView(adView)
+                    adView
+                }
+            )
         }
     }
 }

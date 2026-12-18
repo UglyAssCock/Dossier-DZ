@@ -1,5 +1,6 @@
 package com.dossierdz.app.ui.screens
 
+import com.dossierdz.app.ui.motion.pressScale
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -160,7 +161,7 @@ private fun PortalItemCard(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         border = BorderStroke(
             width = 1.dp,
             color = if (emphasize) DzForestGreen.copy(alpha = 0.55f) else MaterialTheme.colorScheme.outline
@@ -220,7 +221,7 @@ private fun PortalItemCard(
             if (emphasize) {
                 Button(
                     onClick = onOpen,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().pressScale(),
                     shape = RoundedCornerShape(50),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = DzForestGreen,
@@ -238,7 +239,7 @@ private fun PortalItemCard(
             } else {
                 OutlinedButton(
                     onClick = onOpen,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().pressScale(),
                     shape = RoundedCornerShape(50)
                 ) {
                     Text(text = strings.openInBrowser, fontWeight = FontWeight.SemiBold)

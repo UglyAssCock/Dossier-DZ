@@ -1,5 +1,6 @@
 package com.dossierdz.app.wilaya
 
+import com.dossierdz.app.ui.motion.pressScale
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -127,7 +128,7 @@ fun FacilityDirectoryCard(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     ) {
         Column(
@@ -297,7 +298,7 @@ fun FacilityDirectoryCard(
                 if (entry.phone.isNotBlank()) {
                     Button(
                         onClick = { dialPhoneNumber(context, entry.phone) },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).pressScale(),
                         shape = RoundedCornerShape(50),
                         colors = ButtonDefaults.buttonColors(containerColor = DzForestGreen)
                     ) {
@@ -316,7 +317,7 @@ fun FacilityDirectoryCard(
                             labelQueryAr = "${entry.name} ولاية $wilayaNameAr الجزائر"
                         )
                     },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).pressScale(),
                     shape = RoundedCornerShape(50)
                 ) {
                     Icon(imageVector = Icons.Outlined.Map, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -333,7 +334,7 @@ fun FacilityDirectoryCard(
                             destQueryAr = "${entry.name} ولاية $wilayaNameAr الجزائر"
                         )
                     },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).pressScale(),
                     shape = RoundedCornerShape(50)
                 ) {
                     Icon(imageVector = Icons.Outlined.Directions, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -345,7 +346,7 @@ fun FacilityDirectoryCard(
             if (entry.website.isNotBlank()) {
                 OutlinedButton(
                     onClick = { openExternalUrl(context, entry.website, "تعذّر فتح الموقع الرسمي") },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().pressScale(),
                     shape = RoundedCornerShape(50)
                 ) {
                     Icon(imageVector = Icons.Outlined.Language, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -476,6 +477,7 @@ fun EmergencyDirectoryView(
 
                         Button(
                             onClick = { dialPhoneNumber(context, item.number) },
+                            modifier = Modifier.pressScale(),
                             shape = RoundedCornerShape(50),
                             colors = ButtonDefaults.buttonColors(containerColor = DzForestGreen)
                         ) {
@@ -527,6 +529,7 @@ fun EmergencyDirectoryView(
                         }
                         FilledTonalButton(
                             onClick = { openInGoogleMaps(context, null, null, "$mapQuery الجزائر") },
+                            modifier = Modifier.pressScale(),
                             shape = RoundedCornerShape(50)
                         ) {
                             Icon(imageVector = Icons.Outlined.Map, contentDescription = null, modifier = Modifier.size(16.dp))

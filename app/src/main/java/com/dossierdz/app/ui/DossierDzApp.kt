@@ -1,5 +1,16 @@
 package com.dossierdz.app.ui
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.navigation.NavBackStackEntry
+import com.dossierdz.app.ui.motion.DzMotion
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -71,6 +82,17 @@ private object Routes {
 
     fun detail(dossierId: String): String = "detail/$dossierId"
 }
+
+private val TAB_ROUTES = setOf(
+    Routes.HOME,
+    Routes.CATEGORIES,
+    Routes.SEARCH,
+    Routes.FAVORITES,
+    Routes.PROFILE
+)
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.isTabSwitch(): Boolean =
+    initialState.destination.route in TAB_ROUTES && targetState.destination.route in TAB_ROUTES
 
 private data class BottomNavTab(
     val route: String,
@@ -156,10 +178,47 @@ fun DossierDzRoot(
             navController.navigate(Routes.detail(dossierId))
         }
 
+        // RTL (Arabic) pushes screens in from the left, LTR from the right.
+        val pushSign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
+
         NavHost(
             navController = navController,
             startDestination = Routes.HOME,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
+            // Tab switches happen constantly: a quick crossfade only, no movement.
+            // Pushed screens travel a short distance and exit faster than they enter.
+            enterTransition = {
+                if (isTabSwitch()) {
+                    fadeIn(tween(DzMotion.DurationFast, easing = DzMotion.EaseOut))
+                } else {
+                    fadeIn(tween(DzMotion.DurationScreenEnter, easing = DzMotion.EaseOut)) +
+                        slideInHorizontally(tween(DzMotion.DurationScreenEnter, easing = DzMotion.EaseOut)) {
+                            pushSign * it / 10
+                        }
+                }
+            },
+            exitTransition = {
+                if (isTabSwitch()) {
+                    fadeOut(tween(DzMotion.DurationFast - 50, easing = DzMotion.EaseOut))
+                } else {
+                    fadeOut(tween(DzMotion.DurationScreenExit, easing = DzMotion.EaseOut)) +
+                        slideOutHorizontally(tween(DzMotion.DurationScreenExit, easing = DzMotion.EaseOut)) {
+                            -pushSign * it / 25
+                        }
+                }
+            },
+            popEnterTransition = {
+                fadeIn(tween(DzMotion.DurationScreenExit, easing = DzMotion.EaseOut)) +
+                    slideInHorizontally(tween(DzMotion.DurationScreenExit, easing = DzMotion.EaseOut)) {
+                        -pushSign * it / 25
+                    }
+            },
+            popExitTransition = {
+                fadeOut(tween(DzMotion.DurationScreenExit, easing = DzMotion.EaseOut)) +
+                    slideOutHorizontally(tween(DzMotion.DurationScreenExit, easing = DzMotion.EaseOut)) {
+                        pushSign * it / 10
+                    }
+            }
         ) {
             // Tab 1: الرئيسية (Home)
             composable(Routes.HOME) {
@@ -374,9 +433,10 @@ private fun FiveTabScaffold(
                 if (bannerTag != null) {
                     AdaptiveBannerAdBar(placementTag = bannerTag)
                 }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                 NavigationBar(
                     containerColor = MaterialTheme.colorScheme.surface,
-                    tonalElevation = 6.dp
+                    tonalElevation = 0.dp
                 ) {
                     tabs.forEach { tab ->
                         val selected = isSelected(tab.route)
@@ -393,7 +453,7 @@ private fun FiveTabScaffold(
                             label = {
                                 Text(
                                     text = label,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )

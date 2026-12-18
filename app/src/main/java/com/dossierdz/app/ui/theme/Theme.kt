@@ -88,6 +88,7 @@ fun DossierDzTheme(
         MaterialTheme(
             colorScheme = colorScheme,
             typography = DossierTypography,
+            shapes = DossierShapes,
             content = content
         )
     }

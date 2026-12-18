@@ -1,5 +1,6 @@
 package com.dossierdz.app.ui.components
 
+import com.dossierdz.app.ui.motion.pressScale
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -94,8 +95,7 @@ fun DzGreenHeaderBar(
 
     Surface(
         color = DzForestGreen,
-        contentColor = Color.White,
-        shadowElevation = 3.dp
+        contentColor = Color.White
     ) {
         Box(
             modifier = Modifier
@@ -157,7 +157,7 @@ fun LanguageSwitcherChip(
 
     Surface(
         onClick = { expanded = true },
-        modifier = modifier,
+        modifier = modifier.pressScale(),
         shape = RoundedCornerShape(20.dp),
         color = containerColor,
         border = BorderStroke(1.dp, contentColor.copy(alpha = 0.25f))
@@ -214,9 +214,9 @@ fun GreenUpdatesBannerCard(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().pressScale(),
         shape = RoundedCornerShape(18.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Box(
             modifier = Modifier
@@ -298,12 +298,12 @@ fun DossierRowCard(
 
     Card(
         onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().pressScale(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     ) {
         Row(

@@ -2,8 +2,8 @@
 <resources>
     <string name="app_name">DOSSIER DZ</string>
     <!--
-        Google AdMob App ID (Currently set to official Google Test App ID).
-        Before Play Store release, replace with your real AdMob App ID: ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
+        Google AdMob App ID (production). Ad unit IDs live in ads/AdMobConfig.kt;
+        debug builds automatically switch to Google's test ad units.
     -->
-    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_app_id" translatable="false">ca-app-pub-7333057565331280~4828964778</string>
 </resources>

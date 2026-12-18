@@ -1,5 +1,8 @@
 package com.dossierdz.app.ui.screens
 
+import com.dossierdz.app.ui.motion.rememberEntranceStagger
+import com.dossierdz.app.ui.motion.staggerEnter
+import com.dossierdz.app.ui.motion.pressScale
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -16,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.FactCheck
@@ -78,17 +82,20 @@ fun CategoriesScreen(
             }
         )
 
+        val stagger = rememberEntranceStagger("categories")
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            items(
+            itemsIndexed(
                 items = rows,
-                key = { row -> row.joinToString("_") { it.id } }
-            ) { rowCategories ->
+                key = { _, row -> row.joinToString("_") { it.id } }
+            ) { rowIndex, rowCategories ->
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .staggerEnter(stagger, rowIndex),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     rowCategories.forEach { category ->
@@ -97,12 +104,13 @@ fun CategoriesScreen(
                             onClick = { onSelectCategory(category) },
                             modifier = Modifier
                                 .weight(1f)
-                                .height(130.dp),
+                                .height(130.dp)
+                                .pressScale(),
                             shape = RoundedCornerShape(16.dp),
                             colors = CardDefaults.cardColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceContainer
                             ),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                         ) {
                             Box(
@@ -161,9 +169,9 @@ fun CategoriesScreen(
                 Spacer(modifier = Modifier.height(4.dp))
                 Card(
                     onClick = onOpenDisclaimer,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().pressScale(),
                     shape = RoundedCornerShape(18.dp),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                 ) {
                     Box(
                         modifier = Modifier

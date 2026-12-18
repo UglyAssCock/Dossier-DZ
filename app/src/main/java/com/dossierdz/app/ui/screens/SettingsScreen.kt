@@ -1,5 +1,6 @@
 package com.dossierdz.app.ui.screens
 
+import com.dossierdz.app.ui.motion.pressScale
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -115,7 +116,7 @@ fun SettingsScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showLanguageDialog = false }) {
+                TextButton(onClick = { showLanguageDialog = false }, modifier = Modifier.pressScale()) {
                     Text(text = strings.closeButton)
                 }
             }
@@ -137,6 +138,7 @@ fun SettingsScreen(
                             fallbackErrorMessage = strings.browserErrorToast
                         )
                     },
+                    modifier = Modifier.pressScale(),
                     colors = ButtonDefaults.buttonColors(containerColor = DzForestGreen)
                 ) {
                     Text(text = strings.openExternalPrivacyPolicy)
@@ -149,7 +151,7 @@ fun SettingsScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showPrivacyDialog = false }) {
+                TextButton(onClick = { showPrivacyDialog = false }, modifier = Modifier.pressScale()) {
                     Text(text = strings.closeButton)
                 }
             }
@@ -162,7 +164,7 @@ fun SettingsScreen(
             title = { Text(text = strings.termsDialogTitle) },
             text = { Text(text = strings.termsDialogBody) },
             confirmButton = {
-                TextButton(onClick = { showTermsDialog = false }) {
+                TextButton(onClick = { showTermsDialog = false }, modifier = Modifier.pressScale()) {
                     Text(text = strings.closeButton)
                 }
             }
@@ -233,7 +235,7 @@ fun SettingsScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainer
                     ),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                 ) {
                     Column(modifier = Modifier.fillMaxWidth()) {

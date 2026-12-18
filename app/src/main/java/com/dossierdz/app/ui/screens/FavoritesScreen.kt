@@ -1,5 +1,6 @@
 package com.dossierdz.app.ui.screens
 
+import com.dossierdz.app.ui.motion.pressScale
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -98,7 +99,7 @@ fun FavoritesScreen(
                     val active = selectedSegment == index
                     Surface(
                         onClick = { selectedSegment = index },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).pressScale(),
                         shape = RoundedCornerShape(50),
                         color = if (active) DzForestGreen else Color.Transparent
                     ) {

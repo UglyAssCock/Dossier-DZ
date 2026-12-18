@@ -1,6 +1,12 @@
 package com.dossierdz.app.ui.screens
 
+import com.dossierdz.app.ui.motion.popOnActivate
+import com.dossierdz.app.ui.motion.pressScale
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import com.dossierdz.app.ui.motion.DzMotion
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -39,6 +45,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -48,6 +55,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -133,7 +141,8 @@ fun DossierDetailScreen(
                             } else {
                                 strings.addToFavorites
                             },
-                            tint = if (isFavorite) Color(0xFFFDE047) else Color.White
+                            tint = if (isFavorite) Color(0xFFFDE047) else Color.White,
+                            modifier = Modifier.popOnActivate(isFavorite)
                         )
                     }
                 }
@@ -141,14 +150,14 @@ fun DossierDetailScreen(
         },
         bottomBar = {
             Surface(
-                color = MaterialTheme.colorScheme.surface,
-                shadowElevation = 8.dp
+                color = MaterialTheme.colorScheme.surface
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .navigationBarsPadding()
                 ) {
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -164,7 +173,8 @@ fun DossierDetailScreen(
                             },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(50.dp),
+                                .height(50.dp)
+                                .pressScale(),
                             shape = RoundedCornerShape(50),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = DzForestGreen,
@@ -205,7 +215,7 @@ fun DossierDetailScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainer
                     ),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                 ) {
                     Row(
@@ -283,7 +293,7 @@ fun DossierDetailScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainer
                     ),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                 ) {
                     Column(
@@ -324,7 +334,7 @@ fun DossierDetailScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainer
                     ),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                 ) {
                     Column(
@@ -365,7 +375,7 @@ fun DossierDetailScreen(
                             }
 
                             if (checkedCount > 0) {
-                                TextButton(onClick = onResetChecklist) {
+                                TextButton(onClick = onResetChecklist, modifier = Modifier.pressScale()) {
                                     Icon(
                                         imageVector = Icons.Outlined.RestartAlt,
                                         contentDescription = null,
@@ -391,8 +401,13 @@ fun DossierDetailScreen(
 
                         Spacer(modifier = Modifier.height(8.dp))
 
+                        val animatedProgress by animateFloatAsState(
+                            targetValue = progress,
+                            animationSpec = tween(DzMotion.DurationScreenEnter, easing = DzMotion.EaseOut),
+                            label = "checklistProgress"
+                        )
                         LinearProgressIndicator(
-                            progress = { progress },
+                            progress = { animatedProgress },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(8.dp)
@@ -410,27 +425,38 @@ fun DossierDetailScreen(
                 key = { doc -> doc.id }
             ) { document ->
                 val isChecked = preferences.isDocumentChecked(dossier.id, document.id)
+                val rowContainer by animateColorAsState(
+                    targetValue = if (isChecked) {
+                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f)
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainer
+                    },
+                    animationSpec = tween(DzMotion.DurationMedium, easing = DzMotion.EaseOut),
+                    label = "checkRowContainer"
+                )
+                val rowBorder by animateColorAsState(
+                    targetValue = if (isChecked) DzForestGreen else MaterialTheme.colorScheme.outline,
+                    animationSpec = tween(DzMotion.DurationMedium, easing = DzMotion.EaseOut),
+                    label = "checkRowBorder"
+                )
+                val textAlpha by animateFloatAsState(
+                    targetValue = if (isChecked) 0.6f else 1f,
+                    animationSpec = tween(DzMotion.DurationMedium, easing = DzMotion.EaseOut),
+                    label = "checkRowText"
+                )
 
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .pressScale(0.98f)
                         .clip(RoundedCornerShape(14.dp))
                         .clickable(
                             role = Role.Checkbox,
                             onClick = { onToggleDocument(document.id) }
                         ),
                     shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = if (isChecked) {
-                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f)
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainer
-                        }
-                    ),
-                    border = BorderStroke(
-                        width = 1.dp,
-                        color = if (isChecked) DzForestGreen else MaterialTheme.colorScheme.outline
-                    )
+                    colors = CardDefaults.cardColors(containerColor = rowContainer),
+                    border = BorderStroke(width = 1.dp, color = rowBorder)
                 ) {
                     Row(
                         modifier = Modifier
@@ -450,7 +476,7 @@ fun DossierDetailScreen(
                         Text(
                             text = document.get(language),
                             style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = textAlpha),
                             textDecoration = if (isChecked) {
                                 TextDecoration.LineThrough
                             } else {

@@ -1,5 +1,6 @@
 package com.dossierdz.app.wilaya
 
+import com.dossierdz.app.ui.motion.pressScale
 import android.Manifest
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -234,7 +235,7 @@ fun WilayaMapAndNearbyView(
                                 onClick = {
                                     locationPermLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
                                 },
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).pressScale(),
                                 shape = RoundedCornerShape(50),
                                 colors = ButtonDefaults.buttonColors(containerColor = DzForestGreen)
                             ) {
@@ -246,7 +247,7 @@ fun WilayaMapAndNearbyView(
                             Box(modifier = Modifier.weight(1f)) {
                                 OutlinedButton(
                                     onClick = { wilayaPickerExpanded = true },
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Modifier.fillMaxWidth().pressScale(),
                                     shape = RoundedCornerShape(50)
                                 ) {
                                     Text("تغيير الولاية المرجعية")
@@ -295,6 +296,7 @@ fun WilayaMapAndNearbyView(
                             FilterChip(
                                 selected = selectedNearbyType.id == nType.id,
                                 onClick = { selectedNearbyType = nType },
+                                modifier = Modifier.pressScale(),
                                 label = { Text(nType.labelAr) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = DzForestGreen,
@@ -333,7 +335,7 @@ fun WilayaMapAndNearbyView(
                                 labelQueryAr = "${selectedNearbyType.googleMapsQueryAr} بالقرب من ${uiState.userLat},${uiState.userLon}"
                             )
                         },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().pressScale(),
                         shape = RoundedCornerShape(50)
                     ) {
                         Icon(imageVector = Icons.Outlined.Map, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -347,7 +349,7 @@ fun WilayaMapAndNearbyView(
             items(items = nearbyResults, key = { it.id }) { hit ->
                 Card(
                     onClick = { onOpenWilaya(hit.wilayaCode) },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().pressScale(),
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainer
@@ -397,7 +399,7 @@ fun WilayaMapAndNearbyView(
                                         labelQueryAr = "${hit.titleAr} ولاية ${hit.wilayaNameAr} الجزائر"
                                     )
                                 },
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).pressScale(),
                                 shape = RoundedCornerShape(50)
                             ) {
                                 Icon(imageVector = Icons.Outlined.Map, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -413,7 +415,7 @@ fun WilayaMapAndNearbyView(
                                         destQueryAr = "${hit.titleAr} ولاية ${hit.wilayaNameAr} الجزائر"
                                     )
                                 },
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).pressScale(),
                                 shape = RoundedCornerShape(50)
                             ) {
                                 Icon(imageVector = Icons.Outlined.Directions, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -496,7 +498,7 @@ fun WilayaAdminManagementView(
                         Button(
                             onClick = { onSyncRemote(syncUrlInput) },
                             enabled = !uiState.isSyncingRemote,
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().pressScale(),
                             shape = RoundedCornerShape(50),
                             colors = ButtonDefaults.buttonColors(containerColor = DzForestGreen)
                         ) {
@@ -520,7 +522,7 @@ fun WilayaAdminManagementView(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
                         onClick = onRequestAddNew,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().pressScale(),
                         shape = RoundedCornerShape(50),
                         colors = ButtonDefaults.buttonColors(containerColor = DzForestGreen)
                     ) {
@@ -539,7 +541,7 @@ fun WilayaAdminManagementView(
                             }
                             context.startActivity(Intent.createChooser(sendIntent, "تصدير ملف التحديث المركزي JSON"))
                         },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().pressScale(),
                         shape = RoundedCornerShape(50)
                     ) {
                         Icon(imageVector = Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -657,7 +659,7 @@ fun FacilityEditorDialog(
                 // Wilaya Selector
                 Box {
                     val wLabel = wilayas.firstOrNull { it.code == wilayaCode }?.let { "${it.code} - ${it.nameAr}" } ?: wilayaCode
-                    OutlinedButton(onClick = { showWilayaMenu = true }, modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(onClick = { showWilayaMenu = true }, modifier = Modifier.fillMaxWidth().pressScale()) {
                         Text("الولاية: $wLabel")
                     }
                     DropdownMenu(expanded = showWilayaMenu, onDismissRequest = { showWilayaMenu = false }) {
@@ -675,7 +677,7 @@ fun FacilityEditorDialog(
 
                 // Category Selector
                 Box {
-                    OutlinedButton(onClick = { showCatMenu = true }, modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(onClick = { showCatMenu = true }, modifier = Modifier.fillMaxWidth().pressScale()) {
                         Text("القسم: ${activeCat?.title.orEmpty()}")
                     }
                     DropdownMenu(expanded = showCatMenu, onDismissRequest = { showCatMenu = false }) {
@@ -694,7 +696,7 @@ fun FacilityEditorDialog(
 
                 // Subcategory Selector
                 Box {
-                    OutlinedButton(onClick = { showSubMenu = true }, modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(onClick = { showSubMenu = true }, modifier = Modifier.fillMaxWidth().pressScale()) {
                         Text("الفئة الفرعية: $subcategory")
                     }
                     DropdownMenu(expanded = showSubMenu, onDismissRequest = { showSubMenu = false }) {
@@ -738,16 +740,16 @@ fun FacilityEditorDialog(
 
                 FilledTonalButton(
                     onClick = { imagePickerLauncher.launch("image/*") },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth().pressScale()
                 ) {
                     Icon(imageVector = Icons.Outlined.Image, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(if (photoUri.isBlank()) "رفع صورة للمرفق" else "تم إرفاق صورة ✓ (تغيير)")
+                    Text(if (photoUri.isBlank()) "رفع صورة للمرفق" else "تم إرفاق صورة (تغيير)")
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = verified, onCheckedChange = { verified = it })
-                    Text("تأشير هذه المعلومات كموثّقة من مصدر رسمي ✓")
+                    Text("تأشير هذه المعلومات كموثّقة من مصدر رسمي")
                 }
             }
         },
@@ -776,6 +778,7 @@ fun FacilityEditorDialog(
                         )
                     }
                 },
+                modifier = Modifier.pressScale(),
                 enabled = name.isNotBlank(),
                 colors = ButtonDefaults.buttonColors(containerColor = DzForestGreen)
             ) {
@@ -783,7 +786,7 @@ fun FacilityEditorDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = onDismiss, modifier = Modifier.pressScale()) {
                 Text("إلغاء")
             }
         }
