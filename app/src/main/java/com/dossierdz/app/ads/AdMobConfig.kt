@@ -1,32 +1,47 @@
 package com.dossierdz.app.ads
 
+import com.dossierdz.app.BuildConfig
+
 /**
- * Centralized Google AdMob Configuration for DOSSIER DZ.
+ * Centralized Google AdMob configuration for DOSSIER DZ.
  *
- * CURRENT MODE: Official Google Test Ad Unit IDs (safe for development, testing, and CI builds).
+ * Release builds serve the production ad units below. Debug builds always use Google's official
+ * test units, so developers never click live ads during testing (which can get an AdMob account
+ * suspended for invalid traffic).
  *
- * BEFORE PLAY STORE RELEASE:
- * 1. Replace `admob_app_id` in `app/src/main/res/values/strings.xml` with your real AdMob App ID:
- *    `ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY`
- * 2. Replace the 5 Ad Unit IDs below with your real AdMob Ad Unit IDs created in your AdMob console:
- *    `ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ`
+ * The AdMob App ID lives in `admob_app_id` (res/values/strings.xml) and is referenced by the manifest.
  */
 object AdMobConfig {
 
-    // 1. Adaptive Banner Ad Unit ID (Home, Categories, Details, Wilaya Directory, Search, Templates, Favorites)
-    const val BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/9214589741"
+    private val useTestAds: Boolean = BuildConfig.DEBUG
 
-    // 2. Native Advanced Ad Unit ID (Home sections, every ~7 dossier/search cards, Wilaya Directory sections)
-    const val NATIVE_AD_UNIT_ID = "ca-app-pub-3940256099942544/2247696110"
+    // Production ad units (AdMob console, app ca-app-pub-7333057565331280~4828964778)
+    private const val PROD_BANNER = "ca-app-pub-7333057565331280/1025451137"
+    private const val PROD_INTERSTITIAL = "ca-app-pub-7333057565331280/4389981077"
+    private const val PROD_REWARDED = "ca-app-pub-7333057565331280/9353020377"
+    private const val PROD_APP_OPEN = "ca-app-pub-7333057565331280/6824572725"
 
-    // 3. Interstitial Ad Unit ID (Natural navigation moments only, max 1 every 5 minutes)
-    const val INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-3940256099942544/1033173712"
+    // Google's official sample ad units, safe for development
+    private const val TEST_BANNER = "ca-app-pub-3940256099942544/9214589741"
+    private const val TEST_INTERSTITIAL = "ca-app-pub-3940256099942544/1033173712"
+    private const val TEST_REWARDED = "ca-app-pub-3940256099942544/5224354917"
+    private const val TEST_APP_OPEN = "ca-app-pub-3940256099942544/9257395921"
 
-    // 4. App Open Ad Unit ID (Returning after extended period away, never first launch, max 1 every 4 hours)
-    const val APP_OPEN_AD_UNIT_ID = "ca-app-pub-3940256099942544/9257395921"
+    // 1. Adaptive banner: bottom of tabs, details, wilaya directory, and inline in-feed slots
+    val BANNER_AD_UNIT_ID: String = if (useTestAds) TEST_BANNER else PROD_BANNER
 
-    // 5. Rewarded Ad Unit ID (100% voluntary bonus templates / extra customizable PDF & Word packs)
-    const val REWARDED_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917"
+    // 2. Interstitial: natural navigation moments only, max 1 every 5 minutes
+    val INTERSTITIAL_AD_UNIT_ID: String = if (useTestAds) TEST_INTERSTITIAL else PROD_INTERSTITIAL
+
+    // 3. App open: returning after an extended period away, never first launch, max 1 every 4 hours
+    val APP_OPEN_AD_UNIT_ID: String = if (useTestAds) TEST_APP_OPEN else PROD_APP_OPEN
+
+    // 4. Rewarded: 100% voluntary bonus templates / extra PDF & Word packs
+    val REWARDED_AD_UNIT_ID: String = if (useTestAds) TEST_REWARDED else PROD_REWARDED
+
+    // 5. Native Advanced: no production unit exists yet, so in-feed slots render an inline
+    //    medium-rectangle banner instead. Paste a native unit ID here to switch to native cards.
+    val NATIVE_AD_UNIT_ID: String? = null
 
     // Frequency Caps & UX Thresholds
     const val INTERSTITIAL_COOLDOWN_MS = 5L * 60L * 1000L          // 5 minutes between interstitials

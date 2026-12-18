@@ -18,7 +18,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.DossierDZ">
 
-        <!-- Google AdMob Application ID (swap @string/admob_app_id in res/values/strings.xml before release) -->
+        <!-- Google AdMob Application ID (see @string/admob_app_id) -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="@string/admob_app_id" />

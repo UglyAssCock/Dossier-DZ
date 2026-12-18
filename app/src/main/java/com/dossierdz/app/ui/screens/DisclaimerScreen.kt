@@ -1,5 +1,6 @@
 package com.dossierdz.app.ui.screens
 
+import com.dossierdz.app.ui.motion.pressScale
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -203,7 +204,7 @@ fun DisclaimerScreen(
                                     fallbackErrorMessage = strings.browserErrorToast
                                 )
                             },
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().pressScale(),
                             shape = RoundedCornerShape(50)
                         ) {
                             Text(text = strings.openInBrowser)

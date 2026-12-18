@@ -1,5 +1,6 @@
 package com.dossierdz.app.templates
 
+import com.dossierdz.app.ui.motion.pressScale
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color as AndroidColor
@@ -418,7 +419,7 @@ fun ReadyLetterExportSection(
                 withContext(Dispatchers.Main) {
                     Toast.makeText(
                         context,
-                        if (ok) "تم حفظ ملف PDF بنجاح ✓" else "تعذّر حفظ ملف PDF",
+                        if (ok) "تم حفظ ملف PDF بنجاح" else "تعذّر حفظ ملف PDF",
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -439,7 +440,7 @@ fun ReadyLetterExportSection(
                 withContext(Dispatchers.Main) {
                     Toast.makeText(
                         context,
-                        if (ok) "تم حفظ ملف Word (.docx) بنجاح ✓" else "تعذّر حفظ ملف Word",
+                        if (ok) "تم حفظ ملف Word (.docx) بنجاح" else "تعذّر حفظ ملف Word",
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -492,7 +493,7 @@ fun ReadyLetterExportSection(
                                 useBonusExtendedMode = true
                                 Toast.makeText(
                                     context,
-                                    "تم فتح الصيغ الإضافية والنسخة المزدوجة لمدة 24 ساعة ✓",
+                                    "تم فتح الصيغ الإضافية والنسخة المزدوجة لمدة 24 ساعة",
                                     Toast.LENGTH_LONG
                                 ).show()
                             },
@@ -505,6 +506,7 @@ fun ReadyLetterExportSection(
                             }
                         )
                     },
+                    modifier = Modifier.pressScale(),
                     colors = ButtonDefaults.buttonColors(containerColor = DzForestGreen)
                 ) {
                     Icon(imageVector = Icons.Outlined.PlayCircle, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -513,7 +515,7 @@ fun ReadyLetterExportSection(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showRewardConfirmDialog = false }) {
+                TextButton(onClick = { showRewardConfirmDialog = false }, modifier = Modifier.pressScale()) {
                     Text("لاحقاً")
                 }
             }
@@ -531,7 +533,7 @@ fun ReadyLetterExportSection(
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainer
             ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
             border = BorderStroke(1.5.dp, DzForestGreen)
         ) {
             Column(
@@ -619,7 +621,7 @@ fun ReadyLetterExportSection(
                                 }
                             }
                         },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).pressScale(),
                         shape = RoundedCornerShape(50),
                         colors = ButtonDefaults.buttonColors(containerColor = DzCrimsonRed)
                     ) {
@@ -640,7 +642,7 @@ fun ReadyLetterExportSection(
                                 }
                             }
                         },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).pressScale(),
                         shape = RoundedCornerShape(50),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1D4ED8))
                     ) {
@@ -671,7 +673,7 @@ fun ReadyLetterExportSection(
                                 }
                             }
                         },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).pressScale(),
                         shape = RoundedCornerShape(50)
                     ) {
                         Icon(imageVector = Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -695,7 +697,7 @@ fun ReadyLetterExportSection(
                                 }
                             }
                         },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).pressScale(),
                         shape = RoundedCornerShape(50)
                     ) {
                         Icon(imageVector = Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -732,7 +734,7 @@ fun ReadyLetterExportSection(
                     )
                     Text(
                         text = if (isBonusUnlocked) {
-                            "الصيغ الإضافية والنسخة المزدوجة مفعّلة ✓"
+                            "الصيغ الإضافية والنسخة المزدوجة مفعّلة"
                         } else {
                             "ميزة إضافية اختيارية: صيغة موسّعة + نسخة عربي/فرنسي"
                         },
@@ -744,12 +746,12 @@ fun ReadyLetterExportSection(
                 if (isBonusUnlocked) {
                     FilledTonalButton(
                         onClick = { useBonusExtendedMode = !useBonusExtendedMode },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().pressScale(),
                         shape = RoundedCornerShape(50)
                     ) {
                         Text(
                             if (useBonusExtendedMode) {
-                                "مفعّل حالياً: الصيغة الموسّعة + النسخة الفرنسية المزدوجة ونسختان للطباعة ✓"
+                                "مفعّل حالياً: الصيغة الموسّعة + النسخة الفرنسية المزدوجة ونسختان للطباعة"
                             } else {
                                 "تفعيل الصيغة الموسّعة والنسخة الفرنسية في الملف"
                             }
@@ -763,7 +765,7 @@ fun ReadyLetterExportSection(
                     )
                     FilledTonalButton(
                         onClick = { showRewardConfirmDialog = true },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().pressScale(),
                         shape = RoundedCornerShape(50)
                     ) {
                         Icon(imageVector = Icons.Outlined.PlayCircle, contentDescription = null, modifier = Modifier.size(18.dp))

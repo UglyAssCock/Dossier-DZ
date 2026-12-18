@@ -1,5 +1,6 @@
 package com.dossierdz.app.wilaya
 
+import com.dossierdz.app.ui.motion.pressScale
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -187,6 +188,7 @@ private fun SectionTabChip(
 ) {
     Surface(
         onClick = onClick,
+        modifier = Modifier.pressScale(),
         shape = RoundedCornerShape(50),
         color = if (selected) DzForestGreen else MaterialTheme.colorScheme.surfaceContainer,
         border = BorderStroke(
@@ -253,7 +255,7 @@ private fun WilayaGeneralAndLocalInfoContent(
                             labelQueryAr = "ولاية ${wilaya.nameAr} الجزائر"
                         )
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().pressScale(),
                     shape = RoundedCornerShape(50)
                 ) {
                     Icon(imageVector = Icons.Outlined.Map, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -412,6 +414,7 @@ private fun WilayaGeneralAndLocalInfoContent(
                                     labelQueryAr = "بلدية ${c.name} ولاية ${wilaya.nameAr} الجزائر"
                                 )
                             },
+                            modifier = Modifier.pressScale(),
                             shape = RoundedCornerShape(50)
                         ) {
                             Text("الخريطة")
@@ -423,7 +426,7 @@ private fun WilayaGeneralAndLocalInfoContent(
                     Spacer(modifier = Modifier.height(6.dp))
                     FilledTonalButton(
                         onClick = { showAllCommunes = true },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().pressScale(),
                         shape = RoundedCornerShape(50)
                     ) {
                         Text("عرض جميع البلديات (${filteredCommunes.size} بلدية)")
@@ -504,6 +507,7 @@ private fun WilayaCategoryDirectoryContent(
             FilterChip(
                 selected = selectedSubcategory.isBlank(),
                 onClick = { onSelectSubcategory("") },
+                modifier = Modifier.pressScale(),
                 label = { Text("الكل (${category.subcategories.size})") },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = DzForestGreen,
@@ -516,6 +520,7 @@ private fun WilayaCategoryDirectoryContent(
                     onClick = {
                         onSelectSubcategory(if (selectedSubcategory == sub) "" else sub)
                     },
+                    modifier = Modifier.pressScale(),
                     label = { Text(sub) },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = DzForestGreen,
@@ -552,6 +557,7 @@ private fun WilayaCategoryDirectoryContent(
                         if (status != SubcategoryDataStatus.SERVICE_UNAVAILABLE_IN_WILAYA) {
                             OutlinedButton(
                                 onClick = { onRequestAddFacility(category.id, sub) },
+                                modifier = Modifier.pressScale(),
                                 shape = RoundedCornerShape(50),
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
                             ) {
@@ -579,6 +585,7 @@ private fun WilayaCategoryDirectoryContent(
                                             onClick = {
                                                 openInGoogleMaps(context, null, null, "مقر دائرة $d ولاية ${wilaya.nameAr}")
                                             },
+                                            modifier = Modifier.pressScale(),
                                             shape = RoundedCornerShape(50)
                                         ) { Text("الخريطة") }
                                     }
@@ -602,6 +609,7 @@ private fun WilayaCategoryDirectoryContent(
                                             onClick = {
                                                 openInGoogleMaps(context, null, null, "بلدية ${c.name} ولاية ${wilaya.nameAr}")
                                             },
+                                            modifier = Modifier.pressScale(),
                                             shape = RoundedCornerShape(50)
                                         ) { Text("الخريطة") }
                                     }
@@ -725,7 +733,7 @@ private fun WilayaCategoryDirectoryContent(
                                                     labelQueryAr = "$sub ولاية ${wilaya.nameAr} الجزائر"
                                                 )
                                             },
-                                            modifier = Modifier.weight(1f),
+                                            modifier = Modifier.weight(1f).pressScale(),
                                             shape = RoundedCornerShape(50),
                                             colors = ButtonDefaults.buttonColors(containerColor = DzForestGreen)
                                         ) {
@@ -755,7 +763,7 @@ private fun InfoSectionCard(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     ) {
         Column(
