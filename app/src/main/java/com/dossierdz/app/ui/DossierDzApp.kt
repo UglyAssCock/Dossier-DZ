@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.material3.HorizontalDivider
@@ -112,8 +113,8 @@ fun DossierDzRoot(
     val currentRoute = currentDestination?.route
     val context = LocalContext.current
 
-    // Home screen has a light sky hero banner in light mode; all other routes have a deep green header bar
-    val useLightWhiteStatusIcons = currentRoute != Routes.HOME || uiState.preferences.isDarkMode
+    // Every route, Home included, now opens on a deep green header: always use light status icons
+    val useLightWhiteStatusIcons = true
 
     DossierDzTheme(
         darkTheme = uiState.preferences.isDarkMode,
@@ -185,21 +186,22 @@ fun DossierDzRoot(
             navController = navController,
             startDestination = Routes.HOME,
             modifier = Modifier.fillMaxSize(),
-            // Tab switches happen constantly: a quick crossfade only, no movement.
+            // Tab switches: quick fade with a slight scale-up, no sideways movement.
             // Pushed screens travel a short distance and exit faster than they enter.
             enterTransition = {
                 if (isTabSwitch()) {
-                    fadeIn(tween(DzMotion.DurationFast, easing = DzMotion.EaseOut))
+                    fadeIn(tween(DzMotion.DurationMedium, easing = DzMotion.EaseOut)) +
+                        scaleIn(tween(DzMotion.DurationMedium, easing = DzMotion.EaseOut), initialScale = 0.97f)
                 } else {
                     fadeIn(tween(DzMotion.DurationScreenEnter, easing = DzMotion.EaseOut)) +
                         slideInHorizontally(tween(DzMotion.DurationScreenEnter, easing = DzMotion.EaseOut)) {
-                            pushSign * it / 10
+                            pushSign * it / 6
                         }
                 }
             },
             exitTransition = {
                 if (isTabSwitch()) {
-                    fadeOut(tween(DzMotion.DurationFast - 50, easing = DzMotion.EaseOut))
+                    fadeOut(tween(DzMotion.DurationFast - 30, easing = DzMotion.EaseOut))
                 } else {
                     fadeOut(tween(DzMotion.DurationScreenExit, easing = DzMotion.EaseOut)) +
                         slideOutHorizontally(tween(DzMotion.DurationScreenExit, easing = DzMotion.EaseOut)) {
@@ -216,7 +218,7 @@ fun DossierDzRoot(
             popExitTransition = {
                 fadeOut(tween(DzMotion.DurationScreenExit, easing = DzMotion.EaseOut)) +
                     slideOutHorizontally(tween(DzMotion.DurationScreenExit, easing = DzMotion.EaseOut)) {
-                        pushSign * it / 10
+                        pushSign * it / 6
                     }
             }
         ) {

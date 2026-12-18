@@ -242,7 +242,7 @@ fun GreenUpdatesBannerCard(
                         Icon(
                             imageVector = Icons.Outlined.Campaign,
                             contentDescription = null,
-                            tint = Color(0xFFFDE047),
+                            tint = Color.White,
                             modifier = Modifier.size(28.dp)
                         )
                     }
@@ -312,15 +312,7 @@ fun DossierRowCard(
                 .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Surface(
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                modifier = Modifier.size(66.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    ArtworkIllustration(kind = artwork, size = 54.dp)
-                }
-            }
+            ArtworkIllustration(kind = artwork, size = 52.dp)
 
             Spacer(modifier = Modifier.width(12.dp))
 

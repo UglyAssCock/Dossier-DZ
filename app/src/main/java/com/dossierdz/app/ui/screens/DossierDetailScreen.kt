@@ -224,15 +224,7 @@ fun DossierDetailScreen(
                             .padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Surface(
-                            shape = RoundedCornerShape(16.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-                            modifier = Modifier.size(86.dp)
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                ArtworkIllustration(kind = artwork, size = 72.dp)
-                            }
-                        }
+                        ArtworkIllustration(kind = artwork, size = 72.dp)
 
                         Spacer(modifier = Modifier.width(14.dp))
 
@@ -304,14 +296,14 @@ fun DossierDetailScreen(
                     ) {
                         DetailInfoBlock(
                             icon = Icons.Outlined.Info,
-                            iconBg = Color(0xFF0EA5E9),
+                            iconBg = DzForestGreen,
                             title = strings.whatIsDocumentTitle,
                             body = dossier.summary.get(language)
                         )
 
                         DetailInfoBlock(
                             icon = Icons.Outlined.Groups,
-                            iconBg = Color(0xFF10B981),
+                            iconBg = DzForestGreen,
                             title = strings.whoAndFeesTitle,
                             body = buildString {
                                 append("${strings.estimatedFeesTitle}: ${strings.dzdFormat(dossier.estimatedFeesDzd)}")

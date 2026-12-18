@@ -55,10 +55,10 @@ object DzMotion {
     const val DurationScreenEnter = 280
     const val DurationScreenExit = 200
 
-    const val PressedScale = 0.97f
+    const val PressedScale = 0.96f
 
     /** Distance a screen or list item travels while it fades in. Kept short on purpose. */
-    val EnterOffset = 8.dp
+    val EnterOffset = 14.dp
 }
 
 /**
@@ -90,9 +90,9 @@ fun Modifier.pressScale(pressedScale: Float = DzMotion.PressedScale): Modifier =
 }
 
 /**
- * Tracks when a screen first appeared so its list items can stagger in exactly once per app
- * session. Returning to a tab, scrolling items into view, or changing search filters shows
- * content instantly: those happen tens of times a day and must never feel slowed by decoration.
+ * Tracks when a screen appeared so its first visible items cascade in each time it opens.
+ * Items composed later (scrolled into view, filtered results) appear instantly: scrolling and
+ * filtering happen constantly and must never feel slowed down by decoration.
  */
 @Stable
 class EntranceStagger internal constructor(private val startedAt: Long) {
@@ -100,22 +100,17 @@ class EntranceStagger internal constructor(private val startedAt: Long) {
         SystemClock.uptimeMillis() - startedAt < ENTRANCE_WINDOW_MS
 
     internal companion object {
-        const val ENTRANCE_WINDOW_MS = 450L
+        const val ENTRANCE_WINDOW_MS = 600L
         const val MAX_STAGGERED_ITEMS = 8
     }
 }
 
-private val playedEntrances = mutableSetOf<String>()
-
 @Composable
-fun rememberEntranceStagger(screenKey: String): EntranceStagger = remember(screenKey) {
-    val firstTime = playedEntrances.add(screenKey)
-    // An already-played screen gets a window that has long expired, so nothing animates.
-    EntranceStagger(if (firstTime) SystemClock.uptimeMillis() else Long.MIN_VALUE / 2)
-}
+fun rememberEntranceStagger(screenKey: String): EntranceStagger =
+    remember(screenKey) { EntranceStagger(SystemClock.uptimeMillis()) }
 
 /**
- * Fade + 8dp rise for the first items of a screen, with short non-uniform delays.
+ * Fade + short rise for the first items of a screen, with short non-uniform delays.
  * Never blocks interaction: the item is fully hit-testable while it animates.
  */
 fun Modifier.staggerEnter(stagger: EntranceStagger, index: Int): Modifier = composed {

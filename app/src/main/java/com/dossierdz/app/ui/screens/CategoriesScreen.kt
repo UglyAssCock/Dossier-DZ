@@ -43,7 +43,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dossierdz.app.data.CategoryTile
 import com.dossierdz.app.ui.components.ArtworkIllustration
-import com.dossierdz.app.ui.components.DossierFolderFlagMiniIcon
 import com.dossierdz.app.ui.components.DzGreenHeaderBar
 import com.dossierdz.app.ui.localization.LocalAppLanguage
 import com.dossierdz.app.ui.localization.LocalAppStrings
@@ -68,9 +67,6 @@ fun CategoriesScreen(
     Column(modifier = modifier.fillMaxSize()) {
         DzGreenHeaderBar(
             title = "${strings.categoriesHeaderTitle} (${categories.size})",
-            leadingContent = {
-                DossierFolderFlagMiniIcon(size = 30.dp)
-            },
             actions = {
                 IconButton(onClick = onOpenSearch) {
                     Icon(

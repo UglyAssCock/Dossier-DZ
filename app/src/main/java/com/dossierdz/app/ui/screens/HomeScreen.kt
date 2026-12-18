@@ -26,7 +26,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.LocationOn
@@ -69,6 +68,7 @@ import com.dossierdz.app.ui.components.GreenUpdatesBannerCard
 import com.dossierdz.app.ui.components.LanguageSwitcherChip
 import com.dossierdz.app.ui.localization.LocalAppStrings
 import com.dossierdz.app.ui.theme.DzCrimsonRed
+import com.dossierdz.app.ui.theme.DzDarkForest
 import com.dossierdz.app.ui.theme.DzForestGreen
 import com.dossierdz.app.ui.theme.DzMintTileDark
 import com.dossierdz.app.ui.theme.DzMintTileLight
@@ -150,15 +150,9 @@ fun HomeScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.LocalFireDepartment,
-                        contentDescription = null,
-                        tint = Color(0xFFF97316),
-                        modifier = Modifier.size(22.dp)
-                    )
                     Text(
                         text = strings.mostRequestedTitle,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.Bold
                     )
@@ -216,15 +210,9 @@ fun HomeScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.Star,
-                        contentDescription = null,
-                        tint = Color(0xFFFBBF24),
-                        modifier = Modifier.size(22.dp)
-                    )
                     Text(
                         text = strings.importantServicesTitle,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.Bold
                     )
@@ -310,7 +298,7 @@ fun HomeScreen(
                                     Icon(
                                         imageVector = Icons.Outlined.LocationOn,
                                         contentDescription = null,
-                                        tint = DzCrimsonRed
+                                        tint = if (isDark) DzSkyTileTextDark else DzSkyTileTextLight
                                     )
                                 }
                             }
@@ -429,87 +417,14 @@ private fun HomeScenicHeroSection(
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
             .background(
                 Brush.verticalGradient(
-                    colors = if (isDark) {
-                        listOf(
-                            Color(0xFF0A3D22),
-                            Color(0xFF102A1E),
-                            MaterialTheme.colorScheme.background
-                        )
-                    } else {
-                        listOf(
-                            Color(0xFFCDE5FA),
-                            Color(0xFFE8F3FA),
-                            MaterialTheme.colorScheme.background
-                        )
-                    }
+                    colors = listOf(DzDarkForest, DzForestGreen)
                 )
             )
+            .padding(bottom = 18.dp)
     ) {
-        // Scenic Algerian Flag Wave + Maqam Echahid Monument Silhouette
-        Canvas(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(225.dp)
-        ) {
-            val w = size.width
-            val h = size.height
-
-            // Top-right / top-left waving Algerian green ribbon
-            val greenWave = Path().apply {
-                moveTo(0f, 0f)
-                lineTo(w * 0.42f, 0f)
-                cubicTo(w * 0.28f, h * 0.22f, w * 0.16f, h * 0.36f, 0f, h * 0.56f)
-                close()
-            }
-            drawPath(
-                path = greenWave,
-                color = Color(0xFF0A7D3E).copy(alpha = if (isDark) 0.45f else 0.78f)
-            )
-
-            // Red accent ribbon edge
-            val redRibbon = Path().apply {
-                moveTo(w * 0.42f, 0f)
-                lineTo(w * 0.48f, 0f)
-                cubicTo(w * 0.33f, h * 0.22f, w * 0.20f, h * 0.38f, 0f, h * 0.60f)
-                lineTo(0f, h * 0.55f)
-                close()
-            }
-            drawPath(
-                path = redRibbon,
-                color = Color(0xFFD91E2A).copy(alpha = if (isDark) 0.50f else 0.72f)
-            )
-
-            // Subtle Maqam Echahid monument silhouette on right side
-            val monumentColor = if (isDark) {
-                Color(0xFFE2E8F0).copy(alpha = 0.12f)
-            } else {
-                Color(0xFFC2A887).copy(alpha = 0.34f)
-            }
-            val leftFin = Path().apply {
-                moveTo(w * 0.80f, h * 0.78f)
-                quadraticTo(w * 0.84f, h * 0.45f, w * 0.86f, h * 0.18f)
-                lineTo(w * 0.88f, h * 0.18f)
-                quadraticTo(w * 0.87f, h * 0.48f, w * 0.85f, h * 0.78f)
-                close()
-            }
-            val rightFin = Path().apply {
-                moveTo(w * 0.94f, h * 0.78f)
-                quadraticTo(w * 0.90f, h * 0.45f, w * 0.88f, h * 0.18f)
-                lineTo(w * 0.86f, h * 0.18f)
-                quadraticTo(w * 0.88f, h * 0.48f, w * 0.89f, h * 0.78f)
-                close()
-            }
-            drawPath(leftFin, monumentColor)
-            drawPath(rightFin, monumentColor)
-            drawCircle(
-                color = monumentColor,
-                radius = w * 0.012f,
-                center = Offset(w * 0.87f, h * 0.15f)
-            )
-        }
-
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -525,12 +440,14 @@ private fun HomeScenicHeroSection(
             ) {
                 LanguageSwitcherChip(
                     currentLanguage = currentLanguage,
-                    onLanguageSelected = onSelectLanguage
+                    onLanguageSelected = onSelectLanguage,
+                    containerColor = Color.White.copy(alpha = 0.14f),
+                    contentColor = Color.White
                 )
 
                 Surface(
                     shape = CircleShape,
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f)
+                    color = Color.White.copy(alpha = 0.14f)
                 ) {
                     IconButton(
                         onClick = onOpenDisclaimer,
@@ -539,7 +456,7 @@ private fun HomeScenicHeroSection(
                         Icon(
                             imageVector = Icons.Outlined.Notifications,
                             contentDescription = strings.disclaimerScreenTitle,
-                            tint = MaterialTheme.colorScheme.onSurface,
+                            tint = Color.White,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -551,8 +468,8 @@ private fun HomeScenicHeroSection(
                 painter = painterResource(id = R.drawable.dossier_dz_logo),
                 contentDescription = strings.appName,
                 modifier = Modifier
-                    .size(78.dp)
-                    .clip(RoundedCornerShape(18.dp))
+                    .size(64.dp)
+                    .clip(RoundedCornerShape(16.dp))
             )
 
             Spacer(modifier = Modifier.height(6.dp))
@@ -562,7 +479,7 @@ private fun HomeScenicHeroSection(
                 text = buildAnnotatedString {
                     withStyle(
                         SpanStyle(
-                            color = if (isDark) Color(0xFF4ADE80) else DzForestGreen,
+                            color = Color.White,
                             fontWeight = FontWeight.ExtraBold
                         )
                     ) {
@@ -570,7 +487,7 @@ private fun HomeScenicHeroSection(
                     }
                     withStyle(
                         SpanStyle(
-                            color = DzCrimsonRed,
+                            color = Color.White.copy(alpha = 0.72f),
                             fontWeight = FontWeight.ExtraBold
                         )
                     ) {
@@ -583,8 +500,8 @@ private fun HomeScenicHeroSection(
             Text(
                 text = strings.heroSubtitle,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.SemiBold,
+                color = Color.White.copy(alpha = 0.85f),
+                fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center
             )
 
@@ -599,8 +516,7 @@ private fun HomeScenicHeroSection(
                     .clickable(onClick = onOpenSearch),
                 shape = RoundedCornerShape(50),
                 color = MaterialTheme.colorScheme.surface,
-                shadowElevation = 1.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                shadowElevation = 0.dp
             ) {
                 Row(
                     modifier = Modifier
